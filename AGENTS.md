@@ -37,6 +37,7 @@ Aplikasi web investasi berbasis HTML/CSS/JavaScript murni (**tanpa build step**)
 |---|---|---|
 | [`index.html`](index.html) | Halaman utama baru (desain mockup final, hanya tab Investasi, tanpa data dummy) | **Publik** |
 | [`app.js`](app.js) | Logika inti simulator, kalkulator, sinkronisasi Supabase, dan DOM binding (`isInvestmentsOnlyLayout`) | **Publik** |
+| [`projection-realism.js`](projection-realism.js) | Modul tambahan Tahap 1: jangkar aktual (`A1`), 3 skenario (`B1`/`F1`), kalibrasi berkonfirmasi (`A2`/`A3`), inflasi/pajak editable (`E1`/`E2`), & jurnal lokal (`D1-lite`) | **Publik** |
 | [`supabase-config.js`](supabase-config.js) | URL & `anon` public key project Supabase (`pgbraloengmbyjhbfsvw`) | **Publik** |
 | [`index-legacy.html`](index-legacy.html) | Arsip halaman lama (6 view lengkap); jangan dihapus | Publik (arsip) |
 | [`styles.css`](styles.css) | Stylesheet halaman lama (`index-legacy.html`) | Publik (pendukung legacy) |
@@ -59,7 +60,7 @@ Aplikasi web investasi berbasis HTML/CSS/JavaScript murni (**tanpa build step**)
 
 Seluruh rumus dan konstanta inti diverifikasi dengan `node verify-formulas.js _asli/app.js app.js` terhadap baseline [`_asli/app.js`](_asli/app.js).
 
-### Konstanta & Fungsi Identik (16/18 Item — Hash SHA-256 Terkunci)
+### Konstanta & Fungsi Identik (14/18 Item — Hash SHA-256 Terkunci terhadap `_asli/app.js`)
 
 | Item | Hash (12-char SHA-256) | Peran Singkat |
 |---|---|---|
@@ -67,18 +68,25 @@ Seluruh rumus dan konstanta inti diverifikasi dengan `node verify-formulas.js _a
 | `LOT_SIZE` | `9e0e1a9eefc6` | Jumlah lembar per lot saham BEI (`100`) |
 | `CORE_STOCKS` | `6e48a7906c46` | Emiten inti simulator Program 1 (`["BMRI", "BBRI"]`) |
 | `SELLING_FEE_RATE` | `baa728881224` | Fee jual saham saat likuidasi (`0.0035` / `0,35%`) |
-| `DEFAULT_SIMULATOR_CONFIG` | `6ac2c5c3759d` | Parameter awal simulator (setoran `1.100.000`, mulai `6/2026`, alokasi `80%`, dst.) |
-| `simulateInvestment()` | `9d952a9b45ee` | Mesin simulasi bulanan & agregasi tahunan saham/ETF/BTC + override Program 2 |
+| `DEFAULT_SIMULATOR_CONFIG` | `6ac2c5c3759d` | Parameter awal simulator (setoran `1.100.000`, mulai `6/2026`, alokasi `80%`, `rdpuReturnAnnual: 4.14`, dst.) |
 | `buyCustomLotsWithDividendPolicy()` | `718c407b6c06` | Pembelian mode *custom lot* dengan kebijakan reinvestasi dividen |
 | `buyAffordableCustomLots()` | `8e8e7c61ab81` | Alokasi pembelian lot sesuai target & kecukupan kas |
 | `buyRepeatingCustomLots()` | `1ebef511b0c4` | Pembelian lot tambahan bergilir dari sisa kas dividen |
 | `dividendPerShare()` | `58a9f233943e` | Proyeksi dividen/lembar per tahun dengan *dividend growth* |
 | `applyAnnualPriceChange()` | `b5a6e68894a3` | Perubahan harga saham tahunan majemuk |
-| `actualInvestmentForSimulationMonth()` | `1ce4af977771` | Agregasi catatan aktual Program 2 (`BMRI`, `BBRI`, `ETF`, `BTC`) per bulan/tahun |
 | `calculateInvestmentSummary()` | `c3d3fac9b8f3` | Ringkasan total modal, lot, saham, ETF, BTC, dan rekap tahunan Program 2 |
 | `avgSimCalcScenario()` | `22c54c748224` | Weighted average harga & total lot baru untuk *Average Down / Up* |
 | `avgSimRiskOpinion()` | `2146248346a9` | Kategori tingkat risiko (`aman`, `warn`, `danger`) berdasarkan `%` perubahan average |
 | `calculatePortfolioAnalysis()` | `26fd10e9c90b` | Hitung posisi portofolio aktual (tetap utuh, UI card dihapus) |
+
+### Pembaruan Baseline Hash Resmi (2/18 Item — Disetujui Pemilik, Poin 6 Fix `hasLegacyActual`)
+
+Dibuka secara terbatas hanya untuk memperbaiki bug `hasLegacyActual` agar override Program 2 berjalan murni per jenis aset, dengan paritas S1–S5 terhadap `_asli/app.js` serta uji regresi R1–R5 tetap lulus (`_audit/verify_step1_haslegacy.mjs`):
+
+| Fungsi | Hash Asli (`_asli/app.js`) | Hash Baseline Baru (`app.js`) | Catatan Perubahan |
+|---|---|---|---|
+| `actualInvestmentForSimulationMonth()` | `1ce4af977771` | `143caecf27c6` | Menambahkan flag `hasStockActual` & `hasRdpuActual` (`hasLegacyActual` tetap dipertahankan). |
+| `simulateInvestment()` | `9d952a9b45ee` | `782975983dd6` | Override per aset: ETF-only tidak mematikan beli saham & dividen Mei; Stock-only tetap mengisi ETF default. |
 
 ### Pengecualian Resmi (2/18 Item — Hanya UI Template/Selector)
 
@@ -162,11 +170,10 @@ Seluruh 7 tabel di [`supabase-schema.sql`](supabase-schema.sql) mengaktifkan Row
 
 ## 8. Known Issues & Batasan Desain
 
-1. **Bug `hasLegacyActual` (Sengaja Dibiarkan Sesuai Kode Asli)**:
-   - **Lokasi**: [`actualInvestmentForSimulationMonth()` (`app.js:1467`)](app.js#L1467) dan [`simulateInvestment()` (`app.js:1795-1824`)](app.js#L1795-L1824).
-   - **Perilaku sekarang**: `hasLegacyActual: bmriLots > 0 || bbriLots > 0 || rdpuAmount > 0`. Jika pada suatu bulan user hanya mencatat pembelian `ETF` tanpa catatan saham (`bmriLots === 0 && bbriLots === 0 && rdpuAmount > 0`), `hasLegacyActual` tetap `true`, sehingga pembelian saham simulasi serta perhitungan dividen bulan Mei pada bulan tersebut ikut dilewati (bernilai `0`).
-   - **Perilaku yang diharapkan sesuai teks UI**: Override seharusnya bekerja per jenis aset (catatan `ETF` hanya mengganti porsi `ETF` bulan itu, sementara pembelian saham simulasi & dividen Mei tetap berjalan).
-   - **Status**: Dibiarkan identik dengan `_asli/app.js` untuk menjaga paritas rumus selama migrasi; direncanakan untuk diperbaiki pada **task terpisah** setelah migrasi selesai.
+1. **Bug `hasLegacyActual` (Diperbaiki atas Persetujuan Pemilik — Poin 6)**:
+   - **Lokasi**: [`actualInvestmentForSimulationMonth()` (`app.js:1539`)](app.js#L1539) dan [`simulateInvestment()` (`app.js:1828`)](app.js#L1828).
+   - **Perilaku lama**: `hasLegacyActual: bmriLots > 0 || bbriLots > 0 || rdpuAmount > 0` membuat bulan ETF-only mematikan pembelian saham & dividen Mei.
+   - **Perilaku sekarang**: Override bekerja per jenis aset lewat `hasStockActual` & `hasRdpuActual` (hash baru `143caecf27c6` & `782975983dd6`), dengan paritas S1–S5 identik dan uji regresi R1–R5 lulus.
 2. **Batasan Desain Emiten Non-`BMRI`/`BBRI` di Program 1**:
    - Emiten tambahan yang ditambahkan user di Program 2 (mis. `BBCA`) tersimpan di `investment_tickers` & `stock_purchases` serta terhitung pada KPI/grafik/akumulasi **Program 2**, namun **tidak dimasukkan** dalam perhitungan proyeksi **Program 1** (`actualInvestmentForSimulationMonth()` dan `simulateInvestment()` hanya memodelkan `CORE_STOCKS = ["BMRI", "BBRI"]`).
 3. **Bug Responsif `<= 1024px` dari Mockup Asli (Diperbaiki atas Persetujuan User — C3)**:

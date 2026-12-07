@@ -1561,9 +1561,14 @@ function actualInvestmentForSimulationMonth(calendarMonth, calendarYear) {
     [...bmriPurchases, ...bbriPurchases].reduce((total, purchase) => total + (purchase.dividendAmount || 0), 0),
   );
 
+  const hasStockActual = bmriLots > 0 || bbriLots > 0;
+  const hasRdpuActual = rdpuAmount > 0;
+
   return {
-    hasLegacyActual: bmriLots > 0 || bbriLots > 0 || rdpuAmount > 0,
-    hasActual: bmriLots > 0 || bbriLots > 0 || rdpuAmount > 0 || btcActualAmount > 0,
+    hasStockActual,
+    hasRdpuActual,
+    hasLegacyActual: hasStockActual || hasRdpuActual,
+    hasActual: hasStockActual || hasRdpuActual || btcActualAmount > 0,
     bmriLots,
     bbriLots,
     bmriAmount,
@@ -1866,10 +1871,10 @@ function simulateInvestment(inputs) {
 
     const bmriLotPrice = currentBmriPrice * LOT_SIZE;
     const bbriLotPrice = currentBbriPrice * LOT_SIZE;
-    const bmriDividend = !actualInvestment.hasLegacyActual && isBmriDividendMonth
+    const bmriDividend = !actualInvestment.hasStockActual && isBmriDividendMonth
       ? bmriLots * LOT_SIZE * dividendPerShare(inputs.bmriDividendInitial, inputs.dividendGrowthAnnual, year)
       : 0;
-    const bbriDividend = !actualInvestment.hasLegacyActual && isBbriDividendMonth
+    const bbriDividend = !actualInvestment.hasStockActual && isBbriDividendMonth
       ? bbriLots * LOT_SIZE * dividendPerShare(inputs.bbriDividendInitial, inputs.dividendGrowthAnnual, year)
       : 0;
     const dividendThisMonth = bmriDividend + bbriDividend;
@@ -1883,53 +1888,78 @@ function simulateInvestment(inputs) {
     let btcContribution = actualInvestment.hasBtcActual ? actualInvestment.btcAmount : inputs.btcMonthlyContribution;
     if (actualInvestment.hasBtcActual) actualBtcMonths += 1;
     if (actualInvestment.hasLegacyActual) {
-      bmriLots += actualInvestment.bmriLots;
-      bbriLots += actualInvestment.bbriLots;
-      rdpuContribution = actualInvestment.rdpuAmount;
-      actualDividendFunded = actualInvestment.dividendFundedAmount;
-      // Hanya uang dari kantong sendiri yang dihitung sebagai setoran modal.
-      monthlyContribution = actualInvestment.contribution - actualDividendFunded;
       annualActualBmriLots += actualInvestment.bmriLots;
       annualActualBbriLots += actualInvestment.bbriLots;
       annualActualStockAmount += actualInvestment.stockAmount;
       annualActualRdpuContributions += actualInvestment.rdpuAmount;
       annualActualContribution += actualInvestment.contribution;
       annualActualMonths += 1;
-    } else if (inputs.purchaseMode === "custom") {
-      const purchase = buyCustomLotsWithDividendPolicy(
-        inputs.monthlyDeposit,
-        dividendThisMonth,
-        bmriLotPrice,
-        bbriLotPrice,
-        inputs.bmriMonthlyLots,
-        inputs.bbriMonthlyLots,
-        inputs.reinvestCustomDividends,
-      );
+    }
 
-      bmriLots += purchase.bmriBought;
-      bbriLots += purchase.bbriBought;
-      dividendBmriBought = purchase.dividendBmriBought || 0;
-      dividendBbriBought = purchase.dividendBbriBought || 0;
-      dividendStockCashUsed = purchase.dividendStockCashUsed || 0;
-      rdpuContribution = purchase.leftoverCash;
-    } else if (stockTurnTicker === "BMRI") {
-      const stockCash = monthlyStockBudget + dividendThisMonth;
-      const boughtLots = Math.floor(stockCash / bmriLotPrice);
-      const depositOnlyLots = Math.floor(monthlyStockBudget / bmriLotPrice);
-      const stockCost = boughtLots * bmriLotPrice;
-      dividendBmriBought = Math.max(0, boughtLots - depositOnlyLots);
-      dividendStockCashUsed = Math.min(dividendThisMonth, Math.max(0, stockCost - monthlyStockBudget));
-      bmriLots += boughtLots;
-      rdpuContribution += stockCash - boughtLots * bmriLotPrice;
+    if (actualInvestment.hasStockActual) {
+      bmriLots += actualInvestment.bmriLots;
+      bbriLots += actualInvestment.bbriLots;
+      actualDividendFunded = actualInvestment.dividendFundedAmount;
+      if (actualInvestment.hasRdpuActual) {
+        rdpuContribution = actualInvestment.rdpuAmount;
+      } else if (inputs.purchaseMode === "custom") {
+        rdpuContribution = buyAffordableCustomLots(
+          inputs.monthlyDeposit,
+          bmriLotPrice,
+          bbriLotPrice,
+          inputs.bmriMonthlyLots,
+          inputs.bbriMonthlyLots,
+        ).leftoverCash;
+      } else {
+        rdpuContribution = monthlyRdpuBudget;
+      }
+      // Hanya uang dari kantong sendiri yang dihitung sebagai setoran modal.
+      monthlyContribution = (actualInvestment.stockAmount - actualDividendFunded) + rdpuContribution;
     } else {
-      const stockCash = monthlyStockBudget + dividendThisMonth;
-      const boughtLots = Math.floor(stockCash / bbriLotPrice);
-      const depositOnlyLots = Math.floor(monthlyStockBudget / bbriLotPrice);
-      const stockCost = boughtLots * bbriLotPrice;
-      dividendBbriBought = Math.max(0, boughtLots - depositOnlyLots);
-      dividendStockCashUsed = Math.min(dividendThisMonth, Math.max(0, stockCost - monthlyStockBudget));
-      bbriLots += boughtLots;
-      rdpuContribution += stockCash - boughtLots * bbriLotPrice;
+      let stockCost = 0;
+      if (inputs.purchaseMode === "custom") {
+        const purchase = buyCustomLotsWithDividendPolicy(
+          inputs.monthlyDeposit,
+          dividendThisMonth,
+          bmriLotPrice,
+          bbriLotPrice,
+          inputs.bmriMonthlyLots,
+          inputs.bbriMonthlyLots,
+          inputs.reinvestCustomDividends,
+        );
+
+        bmriLots += purchase.bmriBought;
+        bbriLots += purchase.bbriBought;
+        stockCost = purchase.bmriBought * bmriLotPrice + purchase.bbriBought * bbriLotPrice;
+        dividendBmriBought = purchase.dividendBmriBought || 0;
+        dividendBbriBought = purchase.dividendBbriBought || 0;
+        dividendStockCashUsed = purchase.dividendStockCashUsed || 0;
+        rdpuContribution = purchase.leftoverCash;
+      } else {
+        const isBmriTurn = stockTurnTicker === "BMRI";
+        const activeLotPrice = isBmriTurn ? bmriLotPrice : bbriLotPrice;
+        const stockCash = monthlyStockBudget + dividendThisMonth;
+        const boughtLots = Math.floor(stockCash / activeLotPrice);
+        const depositOnlyLots = Math.floor(monthlyStockBudget / activeLotPrice);
+        stockCost = boughtLots * activeLotPrice;
+        const dividendLots = Math.max(0, boughtLots - depositOnlyLots);
+        dividendStockCashUsed = Math.min(dividendThisMonth, Math.max(0, stockCost - monthlyStockBudget));
+        if (isBmriTurn) {
+          dividendBmriBought = dividendLots;
+          bmriLots += boughtLots;
+        } else {
+          dividendBbriBought = dividendLots;
+          bbriLots += boughtLots;
+        }
+        rdpuContribution += stockCash - stockCost;
+      }
+
+      if (actualInvestment.hasRdpuActual) {
+        const stockOutOfPocket = Math.max(0, stockCost - dividendStockCashUsed);
+        const dividendLeftover = Math.max(0, dividendThisMonth - dividendStockCashUsed);
+        rdpuContribution = actualInvestment.rdpuAmount + dividendLeftover;
+        monthlyContribution = stockOutOfPocket + actualInvestment.rdpuAmount;
+      }
     }
 
     const dividendReceived = dividendThisMonth + actualDividendFunded;
@@ -2464,6 +2494,7 @@ function updateInvestmentSimulator({ persistConfig = true, withFlash = false } =
     investmentGrowthChart.data.datasets[1].data = result.chartAssets;
     investmentGrowthChart.update();
   }
+  window.onProjectionRealismUpdate?.({ inputs, result, chart: investmentGrowthChart });
   if (withFlash) triggerKpiFlash();
 }
 
@@ -5153,10 +5184,49 @@ if (isInvestmentsOnlyLayout) {
     document.querySelector("#themeIconMoon")?.classList.toggle("hidden", savedTheme === "dark");
   }
 }
+window.__catatanKasBridge = {
+  getState: () => state,
+  getInputs: () => readSimulationInputs(),
+  simulateLocked: (inputs) => simulateInvestment(inputs),
+  getSummaryLocked: () => calculateInvestmentSummary(),
+  getPortfolioAnalysisLocked: () => calculatePortfolioAnalysis(state.investments),
+  getGrowthChart: () => investmentGrowthChart,
+  getIsInvestmentsOnlyLayout: () => isInvestmentsOnlyLayout,
+  isWriteLocked,
+  formatMoney,
+  fmtCompact,
+  decimalFormat: (val) => decimal.format(val),
+  escapeHtml,
+  showToast,
+  refreshSimulatorView: () => updateInvestmentSimulator({ persistConfig: false, withFlash: false }),
+  applyConfirmedDepositCalibration: ({ monthlyDeposit, btcMonthlyContribution, stockAllocation } = {}) => {
+    if (isWriteLocked()) {
+      showToast("Mode offline read-only aktif — tidak bisa mengubah parameter.", "info");
+      return false;
+    }
+    if (Number.isFinite(monthlyDeposit) && monthlyDeposit >= 0 && el.simMonthlyDeposit) {
+      const rounded = Math.round(monthlyDeposit);
+      el.simMonthlyDeposit.value = isInvestmentsOnlyLayout ? rounded.toLocaleString("id-ID") : String(rounded);
+    }
+    if (Number.isFinite(btcMonthlyContribution) && btcMonthlyContribution >= 0 && el.simBtcMonthlyContribution) {
+      const roundedBtc = Math.round(btcMonthlyContribution);
+      el.simBtcMonthlyContribution.value = isInvestmentsOnlyLayout ? roundedBtc.toLocaleString("id-ID") : String(roundedBtc);
+    }
+    if (Number.isFinite(stockAllocation) && el.simPurchaseMode?.value !== "custom") {
+      const pct = clampNumber(Math.round(stockAllocation), 0, 100);
+      if (el.simStockAllocation) el.simStockAllocation.value = String(pct);
+      if (el.simStockAllocationNumber) el.simStockAllocationNumber.value = String(pct);
+    }
+    updateInvestmentSimulator({ persistConfig: true, withFlash: true });
+    return true;
+  },
+};
+
 setupInvestmentTabs();
 initEvents();
 initInvestmentCharts();
 initSidebarToggle();
 window.initDecisionDesk?.();
+window.initProjectionRealism?.();
 renderAll();
 initRemoteStore().then(renderAll);

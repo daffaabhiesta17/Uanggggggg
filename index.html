@@ -565,6 +565,7 @@
 
       /* Card with subtle hover lift */
       .card {
+        min-width: 0;
         background: var(--card);
         color: var(--card-foreground);
         border: 1px solid var(--border);
@@ -1182,6 +1183,8 @@
         position: relative;
         height: 270px;
         width: 100%;
+        max-width: 100%;
+        overflow: hidden;
       }
 
       .chart-container.tall {
@@ -1685,6 +1688,436 @@
         }
       }
 
+      #panelRealismSection {
+        --realism-muted: #475569;
+      }
+
+      html[data-theme="dark"] #panelRealismSection {
+        --realism-muted: #cbd5e1;
+      }
+
+      .realism-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .realism-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .realism-help-drawer {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        padding: 14px 16px;
+        border-radius: var(--radius-md);
+        background: var(--muted);
+        border: 1px solid var(--border);
+        font-size: 0.78rem;
+        line-height: 1.5;
+        color: var(--realism-muted);
+      }
+
+      .realism-help-col h4 {
+        margin: 0 0 6px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--foreground);
+      }
+
+      .realism-help-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .realism-help-list strong {
+        color: var(--foreground);
+      }
+
+      .realism-switch-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        padding: 8px;
+        border-radius: var(--radius-md);
+        background: var(--muted);
+        border: 1px solid var(--border);
+      }
+
+      .realism-scenario-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .realism-scenario-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .realism-scenario-card.is-base {
+        border-color: var(--blue-border);
+        background: color-mix(in srgb, var(--blue-soft) 28%, var(--card));
+      }
+
+      .realism-scenario-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .realism-scenario-name {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--foreground);
+      }
+
+      .realism-scenario-figure {
+        font-size: 1.45rem;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+      }
+
+      .realism-scenario-figure.positive {
+        color: var(--emerald);
+      }
+
+      .realism-scenario-figure.negative {
+        color: var(--destructive);
+      }
+
+      .realism-scenario-real {
+        font-size: 0.78rem;
+        color: var(--realism-muted);
+        line-height: 1.35;
+      }
+
+      .realism-scenario-real strong {
+        color: var(--foreground);
+        font-weight: 600;
+      }
+
+      .realism-scenario-meta {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        padding-block-start: 10px;
+        border-block-start: 1px solid var(--border);
+        margin-block-start: auto;
+      }
+
+      .realism-scenario-meta > div span {
+        display: block;
+        font-size: 0.69rem;
+        color: var(--realism-muted);
+      }
+
+      .realism-scenario-meta > div strong {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-block-start: 2px;
+        color: var(--foreground);
+      }
+
+      .realism-summary-strip {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 6px 16px;
+        font-size: 0.76rem;
+        line-height: 1.45;
+        color: var(--realism-muted);
+        padding-inline: 2px;
+      }
+
+      #realismPlainSummary strong {
+        color: var(--foreground);
+        font-weight: 600;
+      }
+
+      .realism-tools-zone {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding-block-start: 16px;
+        border-block-start: 1px solid var(--border);
+      }
+
+      .realism-subtabs {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 4px;
+        background: var(--muted);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        width: fit-content;
+        max-width: 100%;
+      }
+
+      .realism-subtab {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 7px 14px;
+        min-height: 36px;
+        border: 0;
+        border-radius: 7px;
+        background: transparent;
+        color: var(--realism-muted);
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .realism-subtab:hover {
+        color: var(--foreground);
+      }
+
+      .realism-subtab[aria-selected="true"] {
+        background: var(--card);
+        color: var(--foreground);
+        box-shadow: var(--shadow-xs);
+      }
+
+      .realism-tab-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        min-width: 0;
+      }
+
+      #panelRealismSection .realism-row-next td {
+        background: color-mix(in srgb, var(--blue-soft) 32%, transparent);
+      }
+
+      #panelRealismSection .realism-year-cell {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .realism-status-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        font-size: 0.8rem;
+        color: var(--realism-muted);
+      }
+
+      .realism-status-bar strong {
+        color: var(--foreground);
+      }
+
+      .realism-stat-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .realism-cost-groups {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .realism-cost-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .realism-cost-group-title {
+        margin: 0;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--realism-muted);
+        letter-spacing: 0.01em;
+      }
+
+      .realism-cost-row-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .realism-cost-row-4 {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      #panelRealismSection,
+      #panelRealismSection .card-header > div,
+      #panelRealismSection .mini-stat {
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      #panelRealismSection .switch-row {
+        align-items: center;
+        padding: 8px 10px;
+        min-height: 44px;
+        background: var(--card);
+        border-radius: var(--radius-sm);
+        border: 1px solid transparent;
+        transition: border-color 0.15s ease;
+      }
+
+      #panelRealismSection .switch-row:hover {
+        border-color: var(--input);
+      }
+
+      #panelRealismSection .switch-copy strong {
+        font-size: 0.78rem;
+        line-height: 1.25;
+      }
+
+      #panelRealismSection .switch-copy small {
+        margin-block-start: 2px;
+        font-size: 0.7rem;
+        line-height: 1.3;
+        color: var(--realism-muted);
+      }
+
+      #panelRealismSection .switch-input:focus-visible,
+      #panelRealismSection .realism-subtab:focus-visible,
+      #panelRealismSection .btn:focus-visible,
+      #panelRealismSection .realism-file-label:focus-within {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+
+      #panelRealismSection .realism-file-label {
+        position: relative;
+        cursor: pointer;
+      }
+
+      #panelRealismSection .sr-only-input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      #panelRealismSection .badge {
+        display: inline-flex;
+        width: fit-content;
+        max-width: 100%;
+        white-space: normal;
+        text-align: start;
+        line-height: 1.3;
+      }
+
+      #panelRealismSection .badge-amber {
+        color: #92400e;
+      }
+
+      #panelRealismSection .badge-emerald {
+        color: #047857;
+      }
+
+      #panelRealismSection .badge-blue {
+        color: #1d4ed8;
+      }
+
+      html[data-theme="dark"] #panelRealismSection .badge-amber {
+        color: #fbbf24;
+      }
+
+      html[data-theme="dark"] #panelRealismSection .badge-emerald {
+        color: #34d399;
+      }
+
+      html[data-theme="dark"] #panelRealismSection .badge-blue {
+        color: #60a5fa;
+      }
+
+      #panelRealismSection .mini-stat {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 12px 14px;
+        background: var(--muted);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+      }
+
+      #panelRealismSection .mini-stat > span {
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: var(--realism-muted);
+      }
+
+      #panelRealismSection .mini-stat > strong {
+        font-size: 1.02rem;
+        font-weight: 700;
+        color: var(--foreground);
+        margin-block-start: 2px;
+      }
+
+      #panelRealismSection .mini-stat .badge {
+        display: inline-flex;
+        width: fit-content;
+        align-self: flex-start;
+      }
+
+      #panelRealismSection .realism-meaning {
+        display: block;
+        font-size: 0.72rem;
+        line-height: 1.4;
+        color: var(--realism-muted);
+        margin-block-start: 2px;
+      }
+
+      #panelRealismSection .realism-meaning strong {
+        display: inline;
+        font-size: inherit;
+        margin: 0;
+        color: var(--foreground);
+      }
+
+      #panelRealismSection .field-hint {
+        color: var(--realism-muted);
+        line-height: 1.35;
+      }
+
+      @media (max-width: 1280px) {
+        .realism-switch-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .realism-cost-row-4 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
       @media (max-width: 1024px) {
         .app-shell,
         .app-shell.sidebar-collapsed {
@@ -1698,7 +2131,10 @@
         .info-cards-split,
         .calc-grid,
         .ap-result-grid,
-        .strategy-split {
+        .strategy-split,
+        .realism-scenario-grid,
+        .realism-help-drawer,
+        .realism-stat-grid {
           grid-template-columns: 1fr;
         }
         .sim-sidebar-card {
@@ -1727,8 +2163,20 @@
         .mini-stat-grid.cols-4,
         .milestone-strip,
         .input-pair,
-        .input-triple {
+        .input-triple,
+        .realism-switch-grid,
+        .realism-cost-row-3,
+        .realism-cost-row-4 {
           grid-template-columns: 1fr;
+        }
+        .realism-subtabs {
+          width: 100%;
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+        #panelRealismSection .realism-subtab,
+        #panelRealismSection .btn {
+          min-height: 44px;
         }
       }
     </style>
@@ -2223,6 +2671,173 @@
               </div>
             </div>
 
+            <!-- PANEL PROYEKSI REALISTIS -->
+            <section class="card" id="panelRealismSection">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Proyeksi Realistis</h3>
+                  <p class="card-description">Rentang hasil akhir, potongan biaya dan pajak, serta panduan kenaikan setoran agar daya beli tetap.</p>
+                </div>
+                <div class="realism-header-actions">
+                  <span class="badge badge-secondary" id="realismDisclaimerBadge">Asumsi simulasi, bukan nasihat pajak &amp; bukan jaminan hasil.</span>
+                  <button class="btn btn-outline btn-sm" id="btnToggleRealismHelp" type="button" aria-expanded="false" aria-controls="realismHelpDrawer">Panduan</button>
+                </div>
+              </div>
+              <div class="card-content realism-layout">
+                <div class="realism-help-drawer hidden" id="realismHelpDrawer">
+                  <div class="realism-help-col">
+                    <h4>Cara kerja 4 tombol mode</h4>
+                    <ul class="realism-help-list">
+                      <li><strong>Mulai dari tabungan kini:</strong> lanjutkan hitungan dari aset nyata di Program 2 (jika mati, hitung ulang dari Rp 0).</li>
+                      <li><strong>Tampilkan rentang grafik:</strong> tampilkan area pesimis s.d. optimis di grafik (jika mati, tampil 1 garis saja).</li>
+                      <li><strong>Potong biaya &amp; pajak:</strong> kurangi biaya broker, kurs IDR ke USD, pajak dividen, dan PPh BTC (jika mati, angka kotor).</li>
+                      <li><strong>Setarakan daya beli:</strong> tampilkan nilai uang masa depan jika disamakan dengan harga barang hari ini.</li>
+                    </ul>
+                  </div>
+                  <div class="realism-help-col">
+                    <h4>Arti istilah angka</h4>
+                    <ul class="realism-help-list">
+                      <li><strong>Pesimis / Utama / Optimis:</strong> perkiraan saat pasar tumbuh lebih lambat, sesuai rencana, atau lebih cepat.</li>
+                      <li><strong>Setoran vs inflasi:</strong> panduan kenaikan setoran bulanan per tahun agar daya beli tabungan tetap setara nilai hari ini (grafik utama tetap memakai setoran tetap dari panel kiri).</li>
+                      <li><strong>MdAPE &amp; Bias:</strong> jarak rata-rata meleset tebakan (makin dekat 0% makin tepat) dan arahnya (+ ketinggian, - kerendahan).</li>
+                      <li><strong>PICP &amp; SAMPEL KECIL:</strong> % hasil nyata yang masuk rentang (target 70% s.d. 90%). Label SAMPEL KECIL berarti data &lt; 12 bulan.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="realism-switch-grid">
+                  <label class="switch-row">
+                    <span class="switch-copy">
+                      <strong>Mulai dari tabungan kini</strong>
+                      <small>Lanjut dari posisi Program 2</small>
+                    </span>
+                    <input class="switch-input" id="flagAnchorToActual" data-realism-control type="checkbox" checked />
+                  </label>
+                  <label class="switch-row">
+                    <span class="switch-copy">
+                      <strong>Tampilkan rentang grafik</strong>
+                      <small>Area pesimis s.d. optimis</small>
+                    </span>
+                    <input class="switch-input" id="flagShowScenarioRange" data-realism-control type="checkbox" checked />
+                  </label>
+                  <label class="switch-row">
+                    <span class="switch-copy">
+                      <strong>Potong biaya &amp; pajak</strong>
+                      <small>Fee broker, kurs USD, pajak</small>
+                    </span>
+                    <input class="switch-input" id="flagApplyRealismOverlay" data-realism-control type="checkbox" checked />
+                  </label>
+                  <label class="switch-row">
+                    <span class="switch-copy">
+                      <strong>Setarakan daya beli</strong>
+                      <small>Sesuaikan inflasi tahunan</small>
+                    </span>
+                    <input class="switch-input" id="flagShowRealValues" data-realism-control type="checkbox" checked />
+                  </label>
+                </div>
+
+                <div class="realism-scenario-grid" id="realismScenarioCards"></div>
+
+                <div class="realism-summary-strip">
+                  <span id="realismPlainSummary">Menghitung ringkasan simulasi...</span>
+                  <span id="realismAnchorMeta"></span>
+                </div>
+
+                <div class="realism-tools-zone">
+                  <div class="realism-subtabs" role="tablist" aria-label="Alat evaluasi proyeksi">
+                    <button class="realism-subtab" type="button" role="tab" id="tabBtnInflation" data-realism-tab="inflation" aria-selected="true" aria-controls="realismTabInflation">Setoran vs inflasi</button>
+                    <button class="realism-subtab" type="button" role="tab" id="tabBtnJournal" data-realism-tab="journal" aria-selected="false" aria-controls="realismTabJournal">Catatan akurasi <span class="badge badge-secondary" id="realismJournalCountBadge">0</span></button>
+                    <button class="realism-subtab" type="button" role="tab" id="tabBtnCosts" data-realism-tab="costs" aria-selected="false" aria-controls="realismTabCosts">Biaya &amp; pajak</button>
+                  </div>
+
+                  <div class="realism-tab-panel" id="realismTabInflation" role="tabpanel" aria-labelledby="tabBtnInflation">
+                    <div id="realismInflationDepositBox"></div>
+                  </div>
+
+                  <div class="realism-tab-panel hidden" id="realismTabJournal" role="tabpanel" aria-labelledby="tabBtnJournal">
+                    <div id="realismJournalBox"></div>
+                  </div>
+
+                  <div class="realism-tab-panel hidden" id="realismTabCosts" role="tabpanel" aria-labelledby="tabBtnCosts">
+                    <div class="realism-cost-groups">
+                      <div class="realism-cost-group">
+                        <h4 class="realism-cost-group-title">Saham Indonesia (BEI)</h4>
+                        <div class="realism-cost-row-3">
+                          <div class="field">
+                            <label for="realStockBuyFeePct">Biaya beli (%)</label>
+                            <input class="input num" id="realStockBuyFeePct" data-realism-control type="number" min="0" max="10" step="0.01" />
+                            <small class="field-hint">Broker beli (umumnya 0,15%)</small>
+                          </div>
+                          <div class="field">
+                            <label for="realStockSellFeePct">Biaya + pajak jual (%)</label>
+                            <input class="input num" id="realStockSellFeePct" data-realism-control type="number" min="0" max="10" step="0.01" />
+                            <small class="field-hint">Broker + PPh jual (0,35%)</small>
+                          </div>
+                          <div class="field">
+                            <label for="realStockDivTaxPct">Pajak dividen (%)</label>
+                            <input class="input num" id="realStockDivTaxPct" data-realism-control type="number" min="0" max="35" step="0.5" />
+                            <small class="field-hint">Default 10% (0% jika lapor SPT)</small>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="realism-cost-group">
+                        <h4 class="realism-cost-group-title">ETF AS (IDR ke USD)</h4>
+                        <div class="realism-cost-row-4">
+                          <div class="field">
+                            <label for="realUsFxInPct">Kurs masuk IDR ke USD (%)</label>
+                            <input class="input num" id="realUsFxInPct" data-realism-control type="number" min="0" max="10" step="0.1" />
+                            <small class="field-hint">Selisih kurs saat top up</small>
+                          </div>
+                          <div class="field">
+                            <label for="realUsFxOutPct">Kurs tarik USD ke IDR (%)</label>
+                            <input class="input num" id="realUsFxOutPct" data-realism-control type="number" min="0" max="10" step="0.1" />
+                            <small class="field-hint">Selisih kurs saat cairkan</small>
+                          </div>
+                          <div class="field">
+                            <label for="realUsDivTaxPct">Pajak dividen AS (%)</label>
+                            <input class="input num" id="realUsDivTaxPct" data-realism-control type="number" min="0" max="35" step="0.5" />
+                            <small class="field-hint">15% W-8BEN / 30% standar</small>
+                          </div>
+                          <div class="field">
+                            <label for="realUsCgTaxPct">Pajak untung jual (%)</label>
+                            <input class="input num" id="realUsCgTaxPct" data-realism-control type="number" min="0" max="40" step="0.5" />
+                            <small class="field-hint">Estimasi PPh saat tarik</small>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="realism-cost-group">
+                        <h4 class="realism-cost-group-title">Bitcoin (Tokocrypto) &amp; Inflasi</h4>
+                        <div class="realism-cost-row-3">
+                          <div class="field">
+                            <label for="realBtcBuyFeePct">Biaya beli BTC (%)</label>
+                            <input class="input num" id="realBtcBuyFeePct" data-realism-control type="number" min="0" max="10" step="0.0001" />
+                            <small class="field-hint">Tokocrypto 0,2222% (PPN 0%)</small>
+                          </div>
+                          <div class="field">
+                            <label for="realBtcSellFeeTaxPct">Biaya + PPh jual BTC (%)</label>
+                            <input class="input num" id="realBtcSellFeeTaxPct" data-realism-control type="number" min="0" max="10" step="0.0001" />
+                            <small class="field-hint">PMK 50/2025: 0,4322%</small>
+                          </div>
+                          <div class="field">
+                            <label for="realInflationPct">Inflasi per tahun (%)</label>
+                            <input class="input num" id="realInflationPct" data-realism-control type="number" min="0" max="25" step="0.1" />
+                            <small class="field-hint">Acuan BI/BPS sekitar 3%</small>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;">
+                      <small class="realism-meaning">Asumsi simulasi, bukan nasihat pajak &amp; bukan jaminan hasil. Tarif BTC mengacu Tokocrypto terdaftar OJK dan PMK 50/2025.</small>
+                      <button class="btn btn-outline btn-sm" id="btnResetRealismDefaults" type="button">Reset angka aman</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
             <!-- Riwayat Tahunan Table -->
             <section class="card">
               <div class="card-header">
@@ -2643,5 +3258,6 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1"></script>
     <script src="./supabase-config.js"></script>
     <script src="./app.js"></script>
+    <script src="./projection-realism.js"></script>
   </body>
 </html>
