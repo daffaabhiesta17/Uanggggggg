@@ -1,5 +1,12 @@
 const STORAGE_KEY = "catatan-kas-v1";
+const ETF_STORAGE_KEY = "catatan-kas-etf-v1";
 const LEGACY_INVESTMENT_STORAGE_KEY = "compoundingSahamRdpuManualPurchases";
+// nama fisik DB (legacy) — Fase 1 mempertahankan tabel & key JSONB produksi
+const LEGACY_DB_ETF = Object.freeze({
+  table: "rdpu_purchases",
+  configReturnKey: "rdpuReturnAnnual",
+  idPrefix: "rdpu",
+});
 
 const defaultState = {
   categories: [
@@ -34,6 +41,7 @@ const defaultState = {
     horizonYears: 11,
     tickers: ["BMRI", "BBRI"],
     stockPurchases: [],
+    etfPurchases: [],
     rdpuPurchases: [],
     btcPurchases: [],
   },
@@ -58,6 +66,7 @@ const SIMULATION_MONTHS = 180;
 const LOT_SIZE = 100;
 const CORE_STOCKS = ["BMRI", "BBRI"];
 const SELLING_FEE_RATE = 0.0035;
+// rdpu* = ETF (nama legacy)
 const DEFAULT_SIMULATOR_CONFIG = {
   monthlyDeposit: 1100000,
   startMonth: 6,
@@ -93,7 +102,9 @@ const decimal = new Intl.NumberFormat("id-ID", {
 
 let state = loadState();
 const hasInitialLocalCache = Boolean(
-  localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_INVESTMENT_STORAGE_KEY),
+  localStorage.getItem(ETF_STORAGE_KEY)
+    || localStorage.getItem(STORAGE_KEY)
+    || localStorage.getItem(LEGACY_INVESTMENT_STORAGE_KEY),
 );
 const isInvestmentsOnlyLayout = !document.querySelector("#dashboardView");
 let isOfflineReadOnly = false;
@@ -105,7 +116,7 @@ let selectedTransactionIds = new Set();
 let chartBars = [];
 let investmentsDirty = true;
 let editingStockPurchaseId = null;
-let editingRdpuPurchaseId = null;
+let editingEtfPurchaseId = null;
 let editingBtcPurchaseId = null;
 let simulatorSettingsSaveTimer = null;
 let kpiFlashTimer = null;
@@ -208,21 +219,21 @@ const el = {
   investmentStockLots: document.querySelector("#stockFormLots") || document.querySelector("#investmentStockLots"),
   investmentStockDividend: document.querySelector("#stockFormDividend") || document.querySelector("#investmentStockDividend"),
   investmentStockTable: document.querySelector("#actualStockBody") || document.querySelector("#investmentStockTable"),
-  investmentRdpuForm: document.querySelector("#rdpuForm") || document.querySelector("#investmentRdpuForm"),
-  investmentRdpuSubmit: document.querySelector("#rdpuFormSubmit") || document.querySelector("#investmentRdpuSubmit"),
-  investmentRdpuCancelEdit: document.querySelector("#rdpuFormCancel") || document.querySelector("#investmentRdpuCancelEdit"),
-  investmentRdpuMonth: document.querySelector("#rdpuFormMonth") || document.querySelector("#investmentRdpuMonth"),
-  investmentRdpuYear: document.querySelector("#rdpuFormYear") || document.querySelector("#investmentRdpuYear"),
-  investmentRdpuAmount: document.querySelector("#rdpuFormAmount") || document.querySelector("#investmentRdpuAmount"),
-  investmentRdpuTable: document.querySelector("#actualRdpuBody") || document.querySelector("#investmentRdpuTable"),
+  investmentEtfForm: document.querySelector("#etfForm") || document.querySelector("#investmentRdpuForm"),
+  investmentEtfSubmit: document.querySelector("#etfFormSubmit") || document.querySelector("#investmentRdpuSubmit"),
+  investmentEtfCancelEdit: document.querySelector("#etfFormCancel") || document.querySelector("#investmentRdpuCancelEdit"),
+  investmentEtfMonth: document.querySelector("#etfFormMonth") || document.querySelector("#investmentRdpuMonth"),
+  investmentEtfYear: document.querySelector("#etfFormYear") || document.querySelector("#investmentRdpuYear"),
+  investmentEtfAmount: document.querySelector("#etfFormAmount") || document.querySelector("#investmentRdpuAmount"),
+  investmentEtfTable: document.querySelector("#actualEtfBody") || document.querySelector("#investmentRdpuTable"),
   simStartMonth: document.querySelector("#simStartMonth"),
   simStartYear: document.querySelector("#simStartYear"),
   simStockAllocation: document.querySelector("#simStockAllocation"),
   simStockAllocationNumber: document.querySelector("#simStockAllocationNumber"),
   simAllocLabel: document.querySelector("#simAllocLabel"),
-  simRdpuAllocationLabel: document.querySelector("#simRdpuAllocLabel") || document.querySelector("#simRdpuAllocationLabel"),
+  simEtfAllocationLabel: document.querySelector("#simEtfAllocLabel") || document.querySelector("#simRdpuAllocationLabel"),
   simStockAllocationAmount: document.querySelector("#simStockAllocAmount") || document.querySelector("#simStockAllocationAmount"),
-  simRdpuAllocationAmount: document.querySelector("#simRdpuAllocAmount") || document.querySelector("#simRdpuAllocationAmount"),
+  simEtfAllocationAmount: document.querySelector("#simEtfAllocAmount") || document.querySelector("#simRdpuAllocationAmount"),
   simPurchaseMode: document.querySelector("#simPurchaseMode"),
   simCustomLotPanel: document.querySelector("#simCustomLotPanel"),
   simReinvestCustomDividends: document.querySelector("#simReinvestCustomDividends"),
@@ -231,7 +242,7 @@ const el = {
   simCustomBmriPurchase: document.querySelector("#customBmriOut") || document.querySelector("#simCustomBmriPurchase"),
   simCustomBbriPurchase: document.querySelector("#customBbriOut") || document.querySelector("#simCustomBbriPurchase"),
   simCustomStockPurchase: document.querySelector("#customStockOut") || document.querySelector("#simCustomStockPurchase"),
-  simCustomRdpuPurchase: document.querySelector("#customRdpuOut") || document.querySelector("#simCustomRdpuPurchase"),
+  simCustomEtfPurchase: document.querySelector("#customEtfOut") || document.querySelector("#simCustomRdpuPurchase"),
   simCustomLotStatus: document.querySelector("#customLotStatus") || document.querySelector("#simCustomLotStatus"),
   simBmriPrice: document.querySelector("#simBmriPrice"),
   simBbriPrice: document.querySelector("#simBbriPrice"),
@@ -242,7 +253,7 @@ const el = {
   simPriceChangeStatus: document.querySelector("#simPriceChangeStatus"),
   simBmriPriceChange: document.querySelector("#simBmriPriceChange"),
   simBbriPriceChange: document.querySelector("#simBbriPriceChange"),
-  simRdpuReturn: document.querySelector("#simRdpuReturn"),
+  simEtfReturn: document.querySelector("#simEtfReturn") || (!isInvestmentsOnlyLayout ? document.querySelector("#simRdpuReturn") : null),
   simDividendGrowth: document.querySelector("#simDividendGrowth"),
   simBmriYield: document.querySelector("#simBmriDiv") || document.querySelector("#simBmriYield"),
   simBbriYield: document.querySelector("#simBbriDiv") || document.querySelector("#simBbriYield"),
@@ -257,15 +268,15 @@ const el = {
   simBbriLots: document.querySelector("#posBbriLots") || document.querySelector("#simBbriLots"),
   simBmriValue: document.querySelector("#posBmriVal") || document.querySelector("#simBmriValue"),
   simBbriValue: document.querySelector("#posBbriVal") || document.querySelector("#simBbriValue"),
-  simRdpuValue: document.querySelector("#posRdpuVal") || document.querySelector("#simRdpuValue"),
-  simRdpuShare: document.querySelector("#posRdpuShare") || document.querySelector("#simRdpuShare"),
+  simEtfValue: document.querySelector("#posEtfVal") || document.querySelector("#simRdpuValue"),
+  simEtfShare: document.querySelector("#posEtfShare") || document.querySelector("#simRdpuShare"),
   simBmriBar: document.querySelector("#posBmriBar") || document.querySelector("#simBmriBar"),
   simBbriBar: document.querySelector("#posBbriBar") || document.querySelector("#simBbriBar"),
-  simRdpuBar: document.querySelector("#posRdpuBar") || document.querySelector("#simRdpuBar"),
+  simEtfBar: document.querySelector("#posEtfBar") || document.querySelector("#simRdpuBar"),
   simSellingFee: document.querySelector("#statSellingFee") || document.querySelector("#simSellingFee"),
   simTotalDividends: document.querySelector("#statTotalDividends") || document.querySelector("#simTotalDividends"),
-  simTotalRdpuContributions: document.querySelector("#statTotalRdpu") || document.querySelector("#simTotalRdpuContributions"),
-  simRdpuReturnGain: document.querySelector("#statRdpuGain") || document.querySelector("#simRdpuReturnGain"),
+  simTotalEtfContributions: document.querySelector("#statTotalEtf") || document.querySelector("#simTotalRdpuContributions"),
+  simEtfReturnGain: document.querySelector("#statEtfGain") || document.querySelector("#simRdpuReturnGain"),
   simHistoryTable: document.querySelector("#simHistoryBody") || document.querySelector("#simHistoryTable"),
   simDividendPurchaseTableWrap: document.querySelector("#simDividendPurchaseTableWrap"),
   simDividendPurchaseTable: document.querySelector("#simDividendBody") || document.querySelector("#simDividendPurchaseTable"),
@@ -279,12 +290,12 @@ const el = {
   addInvestmentYearButton: document.querySelector("#addHorizonYearBtn") || document.querySelector("#addInvestmentYearButton"),
   investmentStockTotal: document.querySelector("#actKpiStock") || document.querySelector("#investmentStockTotal"),
   investmentLotTotal: document.querySelector("#actKpiLots") || document.querySelector("#investmentLotTotal"),
-  investmentRdpuTotal: document.querySelector("#actKpiRdpu") || document.querySelector("#investmentRdpuTotal"),
+  investmentEtfTotal: document.querySelector("#actKpiEtf") || document.querySelector("#investmentRdpuTotal"),
   investmentActualMonthTitle: document.querySelector("#actualMonthTitle") || document.querySelector("#investmentActualMonthTitle"),
   investmentActualMonthMeta: document.querySelector("#actualMonthMeta") || document.querySelector("#investmentActualMonthMeta"),
   investmentActualBmri: document.querySelector("#actualMonthBmri") || document.querySelector("#investmentActualBmri"),
   investmentActualBbri: document.querySelector("#actualMonthBbri") || document.querySelector("#investmentActualBbri"),
-  investmentActualRdpu: document.querySelector("#actualMonthRdpu") || document.querySelector("#investmentActualRdpu"),
+  investmentActualEtf: document.querySelector("#actualMonthEtf") || document.querySelector("#investmentActualRdpu"),
   investmentActualTotal: document.querySelector("#actualMonthTotal") || document.querySelector("#investmentActualTotal"),
   investmentActualUsed: document.querySelector("#investmentActualUsed"),
   investmentBtcEditId: null,
@@ -298,10 +309,10 @@ const el = {
   investmentMinLotsMeta: document.querySelector("#infoMinLotsMeta") || document.querySelector("#investmentMinLotsMeta"),
   investmentMaxLots: document.querySelector("#infoMaxLots") || document.querySelector("#investmentMaxLots"),
   investmentMaxLotsMeta: document.querySelector("#infoMaxLotsMeta") || document.querySelector("#investmentMaxLotsMeta"),
-  investmentMinRdpu: document.querySelector("#infoMinRdpu") || document.querySelector("#investmentMinRdpu"),
-  investmentMinRdpuMeta: document.querySelector("#infoMinRdpuMeta") || document.querySelector("#investmentMinRdpuMeta"),
-  investmentMaxRdpu: document.querySelector("#infoMaxRdpu") || document.querySelector("#investmentMaxRdpu"),
-  investmentMaxRdpuMeta: document.querySelector("#infoMaxRdpuMeta") || document.querySelector("#investmentMaxRdpuMeta"),
+  investmentMinEtf: document.querySelector("#infoMinEtf") || document.querySelector("#investmentMinRdpu"),
+  investmentMinEtfMeta: document.querySelector("#infoMinEtfMeta") || document.querySelector("#investmentMinRdpuMeta"),
+  investmentMaxEtf: document.querySelector("#infoMaxEtf") || document.querySelector("#investmentMaxRdpu"),
+  investmentMaxEtfMeta: document.querySelector("#infoMaxEtfMeta") || document.querySelector("#investmentMaxRdpuMeta"),
   investmentStockChartTickerFilter: document.querySelector("#stockChartTickerFilter") || document.querySelector("#investmentStockChartTickerFilter"),
   investmentStockChartYearFilter: document.querySelector("#stockChartYearFilter") || document.querySelector("#investmentStockChartYearFilter"),
   investmentStockChart: document.querySelector("#stockPurchaseChartCanvas") || document.querySelector("#investmentStockChart"),
@@ -310,35 +321,67 @@ const el = {
 };
 
 function loadState() {
-  const raw = localStorage.getItem(STORAGE_KEY);
-  if (!raw) {
-    return normalizeState({
-      ...structuredClone(defaultState),
-      investments: loadLegacyInvestments() || defaultState.investments,
-    });
+  const rawNew = localStorage.getItem(ETF_STORAGE_KEY);
+  if (rawNew) {
+    try {
+      const parsed = JSON.parse(rawNew);
+      return normalizeState({
+        categories: Array.isArray(parsed.categories) ? parsed.categories : defaultState.categories,
+        transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+        investments: parsed.investments || loadLegacyInvestments(),
+      });
+    } catch {
+      return normalizeState(structuredClone(defaultState));
+    }
   }
 
-  try {
-    const parsed = JSON.parse(raw);
-    return normalizeState({
-      categories: Array.isArray(parsed.categories) ? parsed.categories : defaultState.categories,
-      transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
-      investments: parsed.investments || loadLegacyInvestments(),
+  const rawLegacy = localStorage.getItem(STORAGE_KEY);
+  const legacyInvestments = loadLegacyInvestments();
+  let migrated;
+  if (!rawLegacy) {
+    migrated = normalizeState({
+      ...structuredClone(defaultState),
+      investments: legacyInvestments || defaultState.investments,
     });
-  } catch {
-    return normalizeState(structuredClone(defaultState));
+  } else {
+    try {
+      const parsed = JSON.parse(rawLegacy);
+      migrated = normalizeState({
+        categories: Array.isArray(parsed.categories) ? parsed.categories : defaultState.categories,
+        transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+        investments: parsed.investments || legacyInvestments,
+      });
+    } catch {
+      migrated = normalizeState(structuredClone(defaultState));
+    }
   }
+
+  // Migrasi sekali jalan dari kunci localStorage lama tanpa menghapus kunci lama
+  if (rawLegacy || legacyInvestments) {
+    try {
+      localStorage.setItem(ETF_STORAGE_KEY, JSON.stringify(migrated));
+    } catch {
+      // Abaikan jika quota storage penuh saat migrasi awal
+    }
+  }
+  return migrated;
 }
 
 function loadLegacyInvestments() {
   try {
     const legacy = JSON.parse(localStorage.getItem(LEGACY_INVESTMENT_STORAGE_KEY));
     if (!legacy || typeof legacy !== "object") return null;
+    const legacyEtfList = Array.isArray(legacy.etfPurchases)
+      ? legacy.etfPurchases
+      : Array.isArray(legacy.rdpuPurchases)
+      ? legacy.rdpuPurchases
+      : [];
     return {
       horizonYears: Number(legacy.horizonYears) || 11,
       tickers: Array.isArray(legacy.tickers) ? legacy.tickers : [],
       stockPurchases: Array.isArray(legacy.stockPurchases) ? legacy.stockPurchases : [],
-      rdpuPurchases: Array.isArray(legacy.rdpuPurchases) ? legacy.rdpuPurchases : [],
+      etfPurchases: legacyEtfList,
+      rdpuPurchases: legacyEtfList,
     };
   } catch {
     return null;
@@ -348,7 +391,7 @@ function loadLegacyInvestments() {
 function saveState() {
   if (isOfflineReadOnly) return;
   state = normalizeState(state);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  localStorage.setItem(ETF_STORAGE_KEY, JSON.stringify(state));
 }
 
 function normalizeState(snapshot) {
@@ -384,10 +427,13 @@ function normalizeInvestments(investments = {}) {
         })
         .filter((purchase) => purchase.ticker && purchase.lotPrice > 0 && purchase.lots > 0)
     : [];
-  const rdpuPurchases = Array.isArray(investments.rdpuPurchases)
-    ? investments.rdpuPurchases
+  const rawEtfSource = Array.isArray(investments.etfPurchases)
+    ? investments.etfPurchases
+    : investments.rdpuPurchases;
+  const etfPurchases = Array.isArray(rawEtfSource)
+    ? rawEtfSource
         .map((purchase) => ({
-          id: String(purchase.id || uid("rdpu")),
+          id: String(purchase.id || uid(LEGACY_DB_ETF.idPrefix)),
           month: clampNumber(Math.round(Number(purchase.month) || 1), 1, 12),
           year: Math.round(Number(purchase.year) || INVESTMENT_START_YEAR),
           amount: positiveNumber(purchase.amount),
@@ -415,7 +461,9 @@ function normalizeInvestments(investments = {}) {
     // ICBP sudah tidak dipakai: hanya muncul lagi jika masih ada riwayat pembeliannya.
     tickers: [...new Set([...CORE_STOCKS, ...tickers.filter((ticker) => ticker !== "ICBP"), ...stockPurchases.map((purchase) => purchase.ticker)])],
     stockPurchases,
-    rdpuPurchases,
+    etfPurchases,
+    // Alias array tersinkron agar 3 fungsi rumus terkunci tetap membaca rdpuPurchases
+    rdpuPurchases: etfPurchases,
     btcPurchases,
   };
 }
@@ -449,7 +497,18 @@ function normalizeSimulatorConfig(config = {}) {
     bbriMonthlyLots: Math.max(0, Math.floor(numberOrDefault(config.bbriMonthlyLots, DEFAULT_SIMULATOR_CONFIG.bbriMonthlyLots))),
     bmriPrice,
     bbriPrice,
-    rdpuReturnAnnual: Math.max(0, numberOrDefault(config.rdpuReturnAnnual, DEFAULT_SIMULATOR_CONFIG.rdpuReturnAnnual)),
+    ...(() => {
+      const legacyKey = LEGACY_DB_ETF.configReturnKey;
+      const rawReturn = config.etfReturnAnnual !== undefined && config.etfReturnAnnual !== null
+        ? config.etfReturnAnnual
+        : config[legacyKey];
+      const mappedReturn = Math.max(0, numberOrDefault(rawReturn, DEFAULT_SIMULATOR_CONFIG.rdpuReturnAnnual));
+      return {
+        etfReturnAnnual: mappedReturn,
+        // Key jembatan & DB produksi Fase 1
+        [legacyKey]: mappedReturn,
+      };
+    })(),
     dividendGrowthAnnual: Math.max(0, numberOrDefault(config.dividendGrowthAnnual, DEFAULT_SIMULATOR_CONFIG.dividendGrowthAnnual)),
     bmriDividendInitial: legacyDividendValue(
       config.bmriDividendInitial,
@@ -613,7 +672,7 @@ function fromDbStockPurchase(purchase) {
   };
 }
 
-function toDbRdpuPurchase(purchase) {
+function toDbEtfPurchase(purchase) {
   return {
     id: purchase.id,
     month: purchase.month,
@@ -623,7 +682,7 @@ function toDbRdpuPurchase(purchase) {
   };
 }
 
-function fromDbRdpuPurchase(purchase) {
+function fromDbEtfPurchase(purchase) {
   return {
     id: purchase.id,
     month: Number(purchase.month),
@@ -654,11 +713,13 @@ function fromDbBtcPurchase(purchase) {
 }
 
 function toDbInvestmentSettings(investments) {
+  const { etfReturnAnnual, ...dbConfig } = normalizeSimulatorConfig(investments.simulatorConfig);
+  dbConfig[LEGACY_DB_ETF.configReturnKey] = etfReturnAnnual;
   return {
     id: "default",
     horizon_years: clampNumber(Math.round(Number(investments.horizonYears) || 11), 1, 50),
     simulator_config: {
-      ...normalizeSimulatorConfig(investments.simulatorConfig),
+      ...dbConfig,
       // Compatibility backup while older Supabase projects have no btc_purchases table.
       btcPurchases: investments.btcPurchases.map(toDbBtcPurchase),
       // Nominal pembelian saham yang dibiayai dividen, per id pembelian (tanpa kolom baru di tabel).
@@ -681,7 +742,7 @@ function applyWriteFormLockState() {
   const writeContainers = [
     el.investmentTickerForm,
     el.investmentStockForm,
-    el.investmentRdpuForm,
+    el.investmentEtfForm,
     el.investmentBtcForm,
   ];
   writeContainers.forEach((form) => {
@@ -695,7 +756,7 @@ function applyWriteFormLockState() {
   });
   document
     .querySelectorAll(
-      "[data-delete-investment-ticker], [data-edit-stock-purchase], [data-delete-stock-purchase], [data-edit-rdpu-purchase], [data-delete-rdpu-purchase], [data-edit-btc-purchase], [data-delete-btc-purchase]",
+      "[data-delete-investment-ticker], [data-edit-stock-purchase], [data-delete-stock-purchase], [data-edit-etf-purchase], [data-delete-etf-purchase], [data-edit-btc-purchase], [data-delete-btc-purchase]",
     )
     .forEach((btn) => {
       btn.disabled = locked;
@@ -811,7 +872,7 @@ async function initRemoteStore() {
       .on("postgres_changes", { event: "*", schema: "public", table: "investment_settings" }, refreshFromRemote)
       .on("postgres_changes", { event: "*", schema: "public", table: "investment_tickers" }, refreshFromRemote)
       .on("postgres_changes", { event: "*", schema: "public", table: "stock_purchases" }, refreshFromRemote)
-      .on("postgres_changes", { event: "*", schema: "public", table: "rdpu_purchases" }, refreshFromRemote)
+      .on("postgres_changes", { event: "*", schema: "public", table: LEGACY_DB_ETF.table }, refreshFromRemote)
       .on("postgres_changes", { event: "*", schema: "public", table: "btc_purchases" }, refreshFromRemote)
       .subscribe();
   } catch (error) {
@@ -826,6 +887,7 @@ async function initRemoteStore() {
           investments: {
             ...defaultState.investments,
             stockPurchases: [],
+            etfPurchases: [],
             rdpuPurchases: [],
             btcPurchases: [],
           },
@@ -887,22 +949,26 @@ function isMissingInvestmentTableError(error) {
 
 async function loadRemoteInvestments(localInvestments = state.investments) {
   try {
-    const [settingsResult, tickersResult, stockResult, rdpuResult] = await Promise.all([
+    const [settingsResult, tickersResult, stockResult, etfResult] = await Promise.all([
       remoteStore.client.from("investment_settings").select("*").eq("id", "default").maybeSingle(),
       remoteStore.client.from("investment_tickers").select("*").order("symbol", { ascending: true }),
       remoteStore.client.from("stock_purchases").select("*").order("year", { ascending: true }).order("month", { ascending: true }).order("created_at", { ascending: true }),
-      remoteStore.client.from("rdpu_purchases").select("*").order("year", { ascending: true }).order("month", { ascending: true }).order("created_at", { ascending: true }),
+      remoteStore.client.from(LEGACY_DB_ETF.table).select("*").order("year", { ascending: true }).order("month", { ascending: true }).order("created_at", { ascending: true }),
     ]);
-    const errors = [settingsResult.error, tickersResult.error, stockResult.error, rdpuResult.error].filter(Boolean);
+    const errors = [settingsResult.error, tickersResult.error, stockResult.error, etfResult.error].filter(Boolean);
     if (errors.length) throw errors[0];
-    const remoteHasInvestmentData = Boolean(settingsResult.data) || tickersResult.data.length > 0 || stockResult.data.length > 0 || rdpuResult.data.length > 0;
+    const remoteSimCfg = settingsResult.data?.simulator_config;
+    if (remoteSimCfg && remoteSimCfg[LEGACY_DB_ETF.configReturnKey] === undefined && remoteSimCfg.etfReturnAnnual === undefined) {
+      console.warn(`simulator_config cloud tidak memiliki key '${LEGACY_DB_ETF.configReturnKey}' maupun 'etfReturnAnnual'.`);
+    }
+    const remoteHasInvestmentData = Boolean(settingsResult.data) || tickersResult.data.length > 0 || stockResult.data.length > 0 || etfResult.data.length > 0;
     state.investments = remoteHasInvestmentData
       ? normalizeInvestments({
           horizonYears: Number(settingsResult.data?.horizon_years) || state.investments.horizonYears,
-          simulatorConfig: settingsResult.data?.simulator_config || state.investments.simulatorConfig,
+          simulatorConfig: remoteSimCfg || state.investments.simulatorConfig,
           tickers: tickersResult.data.map(fromDbInvestmentTicker),
           stockPurchases: stockResult.data.map(fromDbStockPurchase),
-          rdpuPurchases: rdpuResult.data.map(fromDbRdpuPurchase),
+          etfPurchases: etfResult.data.map(fromDbEtfPurchase),
           btcPurchases: localInvestments.btcPurchases || [],
         })
       : normalizeInvestments(localInvestments);
@@ -966,10 +1032,10 @@ async function syncInvestmentsToRemote() {
   }
 
   if (state.investments.rdpuPurchases.length) {
-    const rdpuResult = await remoteStore.client
-      .from("rdpu_purchases")
-      .upsert(state.investments.rdpuPurchases.map(toDbRdpuPurchase));
-    if (rdpuResult.error) throw rdpuResult.error;
+    const etfResult = await remoteStore.client
+      .from(LEGACY_DB_ETF.table)
+      .upsert(state.investments.rdpuPurchases.map(toDbEtfPurchase));
+    if (etfResult.error) throw etfResult.error;
   }
 }
 
@@ -1037,17 +1103,17 @@ async function deleteStockPurchaseRemote(id) {
   await persistInvestmentSettings();
 }
 
-async function persistRdpuPurchase(purchase) {
+async function persistEtfPurchase(purchase) {
   saveState();
   if (!remoteStore.enabled || !remoteStore.investmentsEnabled) return;
-  const { error } = await remoteStore.client.from("rdpu_purchases").upsert(toDbRdpuPurchase(purchase));
+  const { error } = await remoteStore.client.from(LEGACY_DB_ETF.table).upsert(toDbEtfPurchase(purchase));
   if (error) throw error;
 }
 
-async function deleteRdpuPurchaseRemote(id) {
+async function deleteEtfPurchaseRemote(id) {
   saveState();
   if (!remoteStore.enabled || !remoteStore.investmentsEnabled) return;
-  const { error } = await remoteStore.client.from("rdpu_purchases").delete().eq("id", id);
+  const { error } = await remoteStore.client.from(LEGACY_DB_ETF.table).delete().eq("id", id);
   if (error) throw error;
 }
 
@@ -1124,8 +1190,8 @@ async function resetRemoteData() {
     const stockResult = await remoteStore.client.from("stock_purchases").delete().neq("id", "__never__");
     if (stockResult.error) throw stockResult.error;
 
-    const rdpuResult = await remoteStore.client.from("rdpu_purchases").delete().neq("id", "__never__");
-    if (rdpuResult.error) throw rdpuResult.error;
+    const etfResult = await remoteStore.client.from(LEGACY_DB_ETF.table).delete().neq("id", "__never__");
+    if (etfResult.error) throw etfResult.error;
 
     const tickerResult = await remoteStore.client.from("investment_tickers").delete().neq("symbol", "__never__");
     if (tickerResult.error) throw tickerResult.error;
@@ -1469,6 +1535,7 @@ function simulationPeriodLabel(inputs, startMonthIndex, endMonthIndex) {
   return `${simulationMonthYearLabel(inputs, startMonthIndex)} - ${simulationMonthYearLabel(inputs, endMonthIndex)}`;
 }
 
+// rdpu* = ETF (nama legacy)
 function actualInvestmentForSimulationMonth(calendarMonth, calendarYear) {
   const btcPurchases = state.investments.btcPurchases.filter(
     (purchase) => purchase.month === calendarMonth && purchase.year === calendarYear,
@@ -1524,7 +1591,7 @@ function actualInvestmentLine(actualInvestment, { withStockAmounts = false } = {
   const parts = [
     `BMRI ${actualInvestment.bmriLots.toLocaleString("id-ID")} lot${stockSuffix(actualInvestment.bmriAmount)}`,
     `BBRI ${actualInvestment.bbriLots.toLocaleString("id-ID")} lot${stockSuffix(actualInvestment.bbriAmount)}`,
-    `RDPU ${formatMoney(actualInvestment.rdpuAmount)}`,
+    `ETF ${formatMoney(actualInvestment.rdpuAmount)}`,
   ];
   if (actualInvestment.dividendFundedAmount > 0) {
     parts.push(`${formatMoney(actualInvestment.dividendFundedAmount)} dari dividen`);
@@ -1567,7 +1634,7 @@ function renderProgramActualSyncBanner(inputs) {
       `${summary.label} memakai data aktual: ${actualInvestmentLine(summary.actualInvestment)}.`;
     el.programActualSyncMeta.textContent = "Bulan kosong berikutnya memakai konfigurasi simulator.";
   } else {
-    el.programActualSyncText.textContent = `Belum ada data aktual BMRI, BBRI, atau RDPU dalam rentang ${summary.label}.`;
+    el.programActualSyncText.textContent = `Belum ada data aktual BMRI, BBRI, atau ETF dalam rentang ${summary.label}.`;
     el.programActualSyncMeta.textContent = "Semua bulan saat ini memakai konfigurasi simulator.";
   }
 }
@@ -1594,7 +1661,7 @@ function formatAnnualActualPurchase(row) {
   const parts = [
     `BMRI ${row.actualBmriLots.toLocaleString("id-ID")} lot`,
     `BBRI ${row.actualBbriLots.toLocaleString("id-ID")} lot`,
-    `RDPU ${formatMoney(row.actualRdpuContributions)}`,
+    `ETF ${formatMoney(row.actualRdpuContributions)}`,
   ];
   return `
     <div class="${isInvestmentsOnlyLayout ? "period-cell" : "actual-sync-cell"}">
@@ -1627,20 +1694,20 @@ function updateCustomLotSummary(inputs) {
   el.simCustomBbriPurchase.innerHTML = formatLotPurchase(purchase.bbriBought, bbriAmount);
   const monthlyDepositForPct = inputs.monthlyDeposit > 0 ? inputs.monthlyDeposit : 0;
   const stockPct = monthlyDepositForPct > 0 ? (stockAmount / monthlyDepositForPct) * 100 : 0;
-  const rdpuPct = monthlyDepositForPct > 0 ? (purchase.leftoverCash / monthlyDepositForPct) * 100 : 0;
+  const etfPct = monthlyDepositForPct > 0 ? (purchase.leftoverCash / monthlyDepositForPct) * 100 : 0;
   el.simCustomStockPurchase.textContent = `${formatMoney(stockAmount)} (${stockPct.toFixed(2).replace(".", ",")}%)`;
-  el.simCustomRdpuPurchase.textContent = `${formatMoney(purchase.leftoverCash)} (${rdpuPct.toFixed(2).replace(".", ",")}%)`;
+  el.simCustomEtfPurchase.textContent = `${formatMoney(purchase.leftoverCash)} (${etfPct.toFixed(2).replace(".", ",")}%)`;
 
   if (targetAmount <= 0) {
-    el.simCustomLotStatus.textContent = "Tidak ada target saham, seluruh setoran bulan normal masuk RDPU.";
+    el.simCustomLotStatus.textContent = "Tidak ada target saham, seluruh setoran bulan normal masuk ETF.";
   } else if (targetReached) {
     const dividendPolicy = inputs.reinvestCustomDividends
       ? "Saat dividen cair, sisa dividen setelah target akan lanjut membeli lot tambahan."
-      : "Saat dividen cair, sisa setelah target masuk RDPU.";
+      : "Saat dividen cair, sisa setelah target masuk ETF.";
     el.simCustomLotStatus.textContent =
-      `Target penuh. Kebutuhan saham ${formatMoney(targetAmount)}, sisa bulan normal masuk RDPU ${formatMoney(purchase.leftoverCash)}. ${dividendPolicy}`;
+      `Target penuh. Kebutuhan saham ${formatMoney(targetAmount)}, sisa bulan normal masuk ETF ${formatMoney(purchase.leftoverCash)}. ${dividendPolicy}`;
   } else {
-    el.simCustomLotStatus.textContent = `Kas belum cukup untuk target ${formatMoney(targetAmount)}. Simulator membeli lot yang terjangkau, lalu sisa masuk RDPU.`;
+    el.simCustomLotStatus.textContent = `Kas belum cukup untuk target ${formatMoney(targetAmount)}. Simulator membeli lot yang terjangkau, lalu sisa masuk ETF.`;
   }
 }
 
@@ -1665,7 +1732,7 @@ function readSimulationInputs() {
     bbriMonthlyLots: readWholeLots(el.simBbriMonthlyLots, 1),
     bmriPrice: Math.max(1, readNumber(el.simBmriPrice, 4130)),
     bbriPrice: Math.max(1, readNumber(el.simBbriPrice, 4000)),
-    rdpuReturnAnnual: Math.max(0, readNumber(el.simRdpuReturn, 4.14)),
+    rdpuReturnAnnual: Math.max(0, readNumber(el.simEtfReturn, 4.14)),
     dividendGrowthAnnual: Math.max(0, readNumber(el.simDividendGrowth, 5)),
     bmriDividendInitial: Math.max(0, parseDecimalInput(el.simBmriYield.value)),
     bbriDividendInitial: Math.max(0, parseDecimalInput(el.simBbriYield.value)),
@@ -1716,7 +1783,7 @@ function applySimulatorConfigToForm(config) {
   el.simBbriMonthlyLots.value = String(normalized.bbriMonthlyLots);
   el.simBmriPrice.value = formatSimulatorPriceInput(normalized.bmriPrice);
   el.simBbriPrice.value = formatSimulatorPriceInput(normalized.bbriPrice);
-  el.simRdpuReturn.value = String(normalized.rdpuReturnAnnual);
+  el.simEtfReturn.value = String(normalized.etfReturnAnnual);
   el.simDividendGrowth.value = String(normalized.dividendGrowthAnnual);
   el.simBmriYield.value = formatSimulatorPriceInput(normalized.bmriDividendInitial);
   el.simBbriYield.value = formatSimulatorPriceInput(normalized.bbriDividendInitial);
@@ -1731,6 +1798,7 @@ function saveSimulatorConfigFromInputs() {
   const inputs = readSimulationInputs();
   state.investments.simulatorConfig = normalizeSimulatorConfig({
     ...inputs,
+    etfReturnAnnual: inputs.rdpuReturnAnnual,
     marketPrices: state.investments.simulatorConfig.marketPrices,
   });
   saveState();
@@ -1749,6 +1817,7 @@ function schedulePersistInvestmentSettings() {
   }, 500);
 }
 
+// rdpu* = ETF (nama legacy)
 function simulateInvestment(inputs) {
   let bmriLots = 0;
   let bbriLots = 0;
@@ -2208,7 +2277,7 @@ function updateInvestmentSimulator({ persistConfig = true, withFlash = false } =
   const historyDescription = el.simHistoryTable?.closest(".surface, .card")?.querySelector(".section-head p, .card-description");
   if (historyDescription) historyDescription.textContent = `Snapshot tahunan hasil simulasi ${durationLabel}.`;
   const dividendDescription = el.simDividendPurchaseTable?.closest(".surface, .card")?.querySelector(".section-head p, .card-description");
-  if (dividendDescription) dividendDescription.textContent = `Lot dan RDPU aktual ikut masuk; bulan kosong mengikuti pola pembelian simulator ${durationLabel}.`;
+  if (dividendDescription) dividendDescription.textContent = `Lot dan ETF aktual ikut masuk; bulan kosong mengikuti pola pembelian simulator ${durationLabel}.`;
 
   const isCustomPurchase = inputs.purchaseMode === "custom";
   el.simStockAllocation.value = String(inputs.stockAllocation);
@@ -2229,11 +2298,11 @@ function updateInvestmentSimulator({ persistConfig = true, withFlash = false } =
   applyStockFieldStates();
 
   if (el.simAllocLabel) el.simAllocLabel.textContent = isCustomPurchase ? "Custom" : `${inputs.stockAllocation}%`;
-  el.simRdpuAllocationLabel.textContent = isCustomPurchase ? "Sisa kas" : `${inputs.rdpuAllocation}%`;
+  el.simEtfAllocationLabel.textContent = isCustomPurchase ? "Sisa kas" : `${inputs.rdpuAllocation}%`;
   el.simStockAllocationAmount.textContent = isCustomPurchase
     ? `${inputs.bmriMonthlyLots.toLocaleString("id-ID")} lot BMRI + ${inputs.bbriMonthlyLots.toLocaleString("id-ID")} lot BBRI`
     : formatMoney((inputs.monthlyDeposit * inputs.stockAllocation) / 100);
-  el.simRdpuAllocationAmount.textContent = isCustomPurchase
+  el.simEtfAllocationAmount.textContent = isCustomPurchase
     ? "Sisa setelah beli saham"
     : formatMoney((inputs.monthlyDeposit * inputs.rdpuAllocation) / 100);
 
@@ -2242,13 +2311,13 @@ function updateInvestmentSimulator({ persistConfig = true, withFlash = false } =
   const acc02 = document.querySelector("#acc02Summary");
   if (acc02) acc02.textContent = isCustomPurchase
     ? `Custom ${inputs.bmriMonthlyLots} BMRI + ${inputs.bbriMonthlyLots} BBRI lot`
-    : `Selang-seling · Saham ${inputs.stockAllocation}% / RDPU ${inputs.rdpuAllocation}%`;
+    : `Selang-seling · Saham ${inputs.stockAllocation}% / ETF ${inputs.rdpuAllocation}%`;
   const acc03 = document.querySelector("#acc03Summary");
   if (acc03) acc03.textContent = inputs.priceChangeEnabled
     ? `Aktif · BMRI ${inputs.bmriPriceChangeAnnual >= 0 ? "+" : ""}${inputs.bmriPriceChangeAnnual}% / BBRI ${inputs.bbriPriceChangeAnnual >= 0 ? "+" : ""}${inputs.bbriPriceChangeAnnual}%`
     : "Nonaktif · harga tetap awal";
   const acc04 = document.querySelector("#acc04Summary");
-  if (acc04) acc04.textContent = `RDPU ${inputs.rdpuReturnAnnual}% · BTC ${inputs.btcReturnAnnual}% · Div +${inputs.dividendGrowthAnnual}%/thn`;
+  if (acc04) acc04.textContent = `ETF ${inputs.rdpuReturnAnnual}% · BTC ${inputs.btcReturnAnnual}% · Div +${inputs.dividendGrowthAnnual}%/thn`;
 
   if (isCustomPurchase) {
     updateCustomLotSummary(inputs);
@@ -2258,7 +2327,7 @@ function updateInvestmentSimulator({ persistConfig = true, withFlash = false } =
 
   const result = simulateInvestment(inputs);
   setProgramKpiValue(el.simTotalContribution, result.totalContribution);
-  el.simTotalContributionMeta.textContent = `total setoran saham/RDPU + BTC selama ${inputs.durationMonths / 12} tahun`;
+  el.simTotalContributionMeta.textContent = `total setoran saham/ETF + BTC selama ${inputs.durationMonths / 12} tahun`;
   setProgramKpiValue(el.simFinalAsset, result.finalAsset);
   setProgramKpiValue(el.simNetProfit, result.netProfit);
   el.simNetProfit.classList.toggle("negative", result.netProfit < 0);
@@ -2266,8 +2335,8 @@ function updateInvestmentSimulator({ persistConfig = true, withFlash = false } =
   setProgramKpiValue(el.simPassiveIncome, result.passiveIncomeFinalYear);
   el.simSellingFee.textContent = formatMoney(result.sellingFee);
   el.simTotalDividends.textContent = formatMoney(result.totalDividends);
-  el.simTotalRdpuContributions.textContent = formatMoney(result.totalRdpuContributions);
-  el.simRdpuReturnGain.textContent = formatMoney(result.rdpuReturnGain);
+  el.simTotalEtfContributions.textContent = formatMoney(result.totalRdpuContributions);
+  el.simEtfReturnGain.textContent = formatMoney(result.rdpuReturnGain);
   setProgramKpiValue(el.simBtcValue, result.btcBalance);
   if (el.simBtcContributionInfo) el.simBtcContributionInfo.textContent = `Setoran proyeksi ${formatMoney(inputs.btcMonthlyContribution)} / bulan · aktual ${result.actualBtcMonths} bulan`;
   el.simBtcKpiContribution.textContent = `Total setoran ${formatMoney(result.totalBtcContributions)} · return ${formatMoney(result.btcReturnGain)}`;
@@ -2294,7 +2363,7 @@ function updateInvestmentSimulator({ persistConfig = true, withFlash = false } =
   const total = Math.max(result.finalAsset, 1);
   const bmriPct = (result.bmriValue / total) * 100;
   const bbriPct = (result.bbriValue / total) * 100;
-  const rdpuPct = (result.rdpuBalance / total) * 100;
+  const etfPct = (result.rdpuBalance / total) * 100;
 
   el.simBmriLots.textContent = `${result.bmriLots.toLocaleString("id-ID")} lot`;
   el.simBbriLots.textContent = `${result.bbriLots.toLocaleString("id-ID")} lot`;
@@ -2304,11 +2373,11 @@ function updateInvestmentSimulator({ persistConfig = true, withFlash = false } =
   el.simBbriValue.textContent = isInvestmentsOnlyLayout
     ? `${formatMoney(result.bbriValue)} (${decimal.format(bbriPct)}%)`
     : formatMoney(result.bbriValue);
-  el.simRdpuValue.textContent = formatMoney(result.rdpuBalance);
-  el.simRdpuShare.textContent = `${decimal.format(rdpuPct)}%`;
+  el.simEtfValue.textContent = formatMoney(result.rdpuBalance);
+  el.simEtfShare.textContent = `${decimal.format(etfPct)}%`;
   el.simBmriBar.style.width = `${Math.min(bmriPct, 100)}%`;
   el.simBbriBar.style.width = `${Math.min(bbriPct, 100)}%`;
-  el.simRdpuBar.style.width = `${Math.min(rdpuPct, 100)}%`;
+  el.simEtfBar.style.width = `${Math.min(etfPct, 100)}%`;
 
   renderStrategySummary(inputs, result);
 
@@ -2871,10 +2940,10 @@ function renderInvestmentOptions() {
   const monthOptions = INVESTMENT_MONTHS.map((month, index) => ({ value: String(index + 1), label: month }));
 
   renderOptionList(el.investmentStockMonth, monthOptions, el.investmentStockMonth.value || "1");
-  renderOptionList(el.investmentRdpuMonth, monthOptions, el.investmentRdpuMonth.value || "1");
+  renderOptionList(el.investmentEtfMonth, monthOptions, el.investmentEtfMonth.value || "1");
   renderOptionList(el.investmentBtcMonth, monthOptions, el.investmentBtcMonth.value || "1");
   renderOptionList(el.investmentStockYear, yearOptions, el.investmentStockYear.value || String(years[0]));
-  renderOptionList(el.investmentRdpuYear, yearOptions, el.investmentRdpuYear.value || String(years[0]));
+  renderOptionList(el.investmentEtfYear, yearOptions, el.investmentEtfYear.value || String(years[0]));
   renderOptionList(el.investmentBtcYear, yearOptions, el.investmentBtcYear.value || String(years[0]));
   renderOptionList(
     el.investmentStockTicker,
@@ -2918,6 +2987,7 @@ function renderInvestmentTickers() {
   applyWriteFormLockState();
 }
 
+// rdpu* = ETF (nama legacy)
 function calculatePortfolioAnalysis(investments) {
   const stockByTicker = new Map();
   investments.stockPurchases.forEach((purchase) => {
@@ -2976,14 +3046,14 @@ function renderPortfolioAnalysis() {
   if (!el.portfolioAnalysisTable || !el.portfolioAnalysisSummary) return;
   const analysis = calculatePortfolioAnalysis(state.investments);
   el.portfolioAnalysisTable.innerHTML = analysis.holdings.map((holding) => {
-    const isRdpu = holding.ticker === "RDPU";
+    const isEtf = holding.ticker === "RDPU";
     const marketValue = holding.marketValue === null ? "Isi harga" : formatMoney(holding.marketValue);
     const profitLoss = holding.profitLoss === null ? "-" : formatMoney(holding.profitLoss);
     return `<tr>
       <td><strong>${escapeHtml(holding.ticker)}</strong></td>
-      <td>${isRdpu ? "-" : `${holding.lots.toLocaleString("id-ID")} lot (${holding.units.toLocaleString("id-ID")} lembar)`}</td>
+      <td>${isEtf ? "-" : `${holding.lots.toLocaleString("id-ID")} lot (${holding.units.toLocaleString("id-ID")} lembar)`}</td>
       <td>${formatMoney(holding.costBasis)}</td>
-      <td>${isRdpu ? "-" : `<input class="portfolio-market-price" data-market-price="${escapeHtml(holding.ticker)}" type="text" inputmode="decimal" placeholder="Belum diisi" value="${holding.marketPrice ?? ""}" aria-label="Harga pasar ${escapeHtml(holding.ticker)} per lembar">`}</td>
+      <td>${isEtf ? "-" : `<input class="portfolio-market-price" data-market-price="${escapeHtml(holding.ticker)}" type="text" inputmode="decimal" placeholder="Belum diisi" value="${holding.marketPrice ?? ""}" aria-label="Harga pasar ${escapeHtml(holding.ticker)} per lembar">`}</td>
       <td>${marketValue}</td><td class="${holding.profitLoss === null ? "" : holding.profitLoss >= 0 ? "positive" : "negative"}">${profitLoss}</td>
       <td>${holding.weight.toLocaleString("id-ID", { maximumFractionDigits: 2 })}%</td>
     </tr>`;
@@ -2995,8 +3065,8 @@ function renderPortfolioAnalysis() {
   ].map(([label, value]) => `<article><span>${label}</span><strong>${value}</strong></article>`).join("");
   const meta = document.querySelector("#portfolioAnalysisMeta");
   if (meta) meta.textContent = analysis.unpricedAssets.length
-    ? `Isi harga pasar per lembar untuk menghitung valuasi saham: ${analysis.unpricedAssets.join(", ")}. Nilai RDPU sementara memakai setoran tercatat; belum termasuk biaya transaksi/pajak.`
-    : "Harga pasar saham dimasukkan manual dan disimpan ke konfigurasi investasi. Nilai RDPU sementara memakai setoran tercatat; belum termasuk biaya transaksi/pajak.";
+    ? `Isi harga pasar per lembar untuk menghitung valuasi saham: ${analysis.unpricedAssets.join(", ")}. Nilai ETF sementara memakai setoran tercatat; belum termasuk biaya transaksi/pajak.`
+    : "Harga pasar saham dimasukkan manual dan disimpan ke konfigurasi investasi. Nilai ETF sementara memakai setoran tercatat; belum termasuk biaya transaksi/pajak.";
 }
 
 async function savePortfolioMarketPrice(ticker, rawValue) {
@@ -3012,6 +3082,7 @@ async function savePortfolioMarketPrice(ticker, rawValue) {
   }
 }
 
+// rdpu* = ETF (nama legacy)
 function calculateInvestmentSummary() {
   const stockTotal = state.investments.stockPurchases.reduce((total, purchase) => total + investmentValue(purchase), 0);
   const lotTotal = state.investments.stockPurchases.reduce((total, purchase) => total + purchase.lots, 0);
@@ -3048,10 +3119,10 @@ function calculateInvestmentSummary() {
 
 function renderInvestmentTables() {
   const stockRows = [...state.investments.stockPurchases].sort((a, b) => investmentTimestamp(a) - investmentTimestamp(b));
-  const rdpuRows = [...state.investments.rdpuPurchases].sort((a, b) => investmentTimestamp(a) - investmentTimestamp(b));
+  const etfRows = [...state.investments.rdpuPurchases].sort((a, b) => investmentTimestamp(a) - investmentTimestamp(b));
   const btcRows = [...state.investments.btcPurchases].sort((a, b) => investmentTimestamp(a) - investmentTimestamp(b));
 
-  const totalEntries = stockRows.length + rdpuRows.length + btcRows.length;
+  const totalEntries = stockRows.length + etfRows.length + btcRows.length;
   const tabBadgeRecords = document.querySelector("#tabBadgeRecords");
   if (tabBadgeRecords) tabBadgeRecords.textContent = `${totalEntries} entri`;
   const sidePillRecords = document.querySelector("#sidePillRecords");
@@ -3083,8 +3154,8 @@ function renderInvestmentTables() {
           .join("")
       : `<tr><td colspan="7"><div class="empty-box">Belum ada pembelian saham.</div></td></tr>`;
 
-    el.investmentRdpuTable.innerHTML = rdpuRows.length
-      ? rdpuRows
+    el.investmentEtfTable.innerHTML = etfRows.length
+      ? etfRows
           .slice()
           .reverse()
           .map(
@@ -3094,15 +3165,15 @@ function renderInvestmentTables() {
                 <td class="right num"><strong>${formatMoney(purchase.amount)}</strong></td>
                 <td class="right">
                   <div class="row-actions">
-                    <button class="btn btn-ghost btn-sm" data-edit-rdpu-purchase="${purchase.id}" type="button">Edit</button>
-                    <button class="btn btn-destructive-ghost btn-sm" data-delete-rdpu-purchase="${purchase.id}" type="button">Hapus</button>
+                    <button class="btn btn-ghost btn-sm" data-edit-etf-purchase="${purchase.id}" type="button">Edit</button>
+                    <button class="btn btn-destructive-ghost btn-sm" data-delete-etf-purchase="${purchase.id}" type="button">Hapus</button>
                   </div>
                 </td>
               </tr>
             `,
           )
           .join("")
-      : `<tr><td colspan="3"><div class="empty-box">Belum ada pembelian RDPU.</div></td></tr>`;
+      : `<tr><td colspan="3"><div class="empty-box">Belum ada pembelian ETF.</div></td></tr>`;
 
     el.investmentBtcTable.innerHTML = btcRows.length
       ? btcRows
@@ -3152,8 +3223,8 @@ function renderInvestmentTables() {
         .join("")
     : `<tr><td colspan="7"><div class="empty-state">Belum ada pembelian saham.</div></td></tr>`;
 
-  el.investmentRdpuTable.innerHTML = rdpuRows.length
-    ? rdpuRows
+  el.investmentEtfTable.innerHTML = etfRows.length
+    ? etfRows
         .map(
           (purchase) => `
             <tr>
@@ -3161,8 +3232,8 @@ function renderInvestmentTables() {
               <td><strong>${formatMoney(purchase.amount)}</strong></td>
               <td>
                 <div class="table-actions">
-                  <button class="icon-button" data-edit-rdpu-purchase="${purchase.id}" type="button">Edit</button>
-                  <button class="icon-button delete" data-delete-rdpu-purchase="${purchase.id}" type="button">Hapus</button>
+                  <button class="icon-button" data-edit-etf-purchase="${purchase.id}" type="button">Edit</button>
+                  <button class="icon-button delete" data-delete-etf-purchase="${purchase.id}" type="button">Hapus</button>
                 </div>
               </td>
             </tr>
@@ -3188,7 +3259,7 @@ function renderInvestmentSummary() {
   const summary = calculateInvestmentSummary();
   el.investmentStockTotal.textContent = formatMoney(summary.stockTotal);
   el.investmentLotTotal.textContent = `${summary.lotTotal.toLocaleString("id-ID")} lot`;
-  el.investmentRdpuTotal.textContent = formatMoney(summary.rdpuTotal);
+  el.investmentEtfTotal.textContent = formatMoney(summary.rdpuTotal);
   el.investmentBtcTotal.textContent = formatMoney(summary.btcTotal);
   el.investmentPortfolioTotal.textContent = formatMoney(summary.portfolioTotal);
 
@@ -3198,8 +3269,8 @@ function renderInvestmentSummary() {
   if (sideLotTotal) sideLotTotal.textContent = `${summary.lotTotal.toLocaleString("id-ID")} lot`;
   const sideStockVal = document.querySelector("#sideStockVal");
   if (sideStockVal) sideStockVal.textContent = formatMoney(summary.stockTotal);
-  const sideRdpuVal = document.querySelector("#sideRdpuVal");
-  if (sideRdpuVal) sideRdpuVal.textContent = formatMoney(summary.rdpuTotal);
+  const sideEtfVal = document.querySelector("#sideEtfVal");
+  if (sideEtfVal) sideEtfVal.textContent = formatMoney(summary.rdpuTotal);
   const sideBtcVal = document.querySelector("#sideBtcVal");
   if (sideBtcVal) sideBtcVal.textContent = formatMoney(summary.btcTotal);
 
@@ -3244,11 +3315,11 @@ function renderCurrentActualSummary(inputs = readSimulationInputs()) {
 
   el.investmentActualMonthTitle.textContent = `Aktual ${investmentMonthLabel(month)} ${year}`;
   el.investmentActualMonthMeta.textContent = actualInvestment.hasActual
-    ? "BMRI, BBRI, dan RDPU aktual bulan ini dibaca langsung oleh proyeksi jika periodenya cocok."
-    : "Belum ada catatan BMRI, BBRI, atau RDPU untuk bulan ini.";
+    ? "BMRI, BBRI, dan ETF aktual bulan ini dibaca langsung oleh proyeksi jika periodenya cocok."
+    : "Belum ada catatan BMRI, BBRI, atau ETF untuk bulan ini.";
   el.investmentActualBmri.textContent = `${actualInvestment.bmriLots.toLocaleString("id-ID")} lot - ${formatMoney(actualInvestment.bmriAmount)}`;
   el.investmentActualBbri.textContent = `${actualInvestment.bbriLots.toLocaleString("id-ID")} lot - ${formatMoney(actualInvestment.bbriAmount)}`;
-  el.investmentActualRdpu.textContent = formatMoney(actualInvestment.rdpuAmount);
+  el.investmentActualEtf.textContent = formatMoney(actualInvestment.rdpuAmount);
   el.investmentActualTotal.textContent = formatMoney(totalActual);
   if (el.investmentActualUsed) {
     el.investmentActualUsed.textContent = programStatus;
@@ -3262,14 +3333,14 @@ function investmentSaveFeedbackMessage(purchase, type) {
   const dateLabel = formatInvestmentDate(purchase);
   const inSimulation = isMonthInSimulationRange(purchase.month, purchase.year, inputs);
   const isProgramStock = type === "stock" && CORE_STOCKS.includes(purchase.ticker);
-  const isProgramRdpu = type === "rdpu";
+  const isProgramEtf = type === "etf";
 
-  if ((isProgramStock || isProgramRdpu) && inSimulation) {
+  if ((isProgramStock || isProgramEtf) && inSimulation) {
     return `Tersimpan. Simulator 180 Bulan diperbarui memakai data ${dateLabel}.`;
   }
 
   if (type === "stock" && !isProgramStock) {
-    return `Tersimpan. ${purchase.ticker} masuk Catatan Aktual, tetapi Program 1 hanya memakai BMRI, BBRI, dan RDPU.`;
+    return `Tersimpan. ${purchase.ticker} masuk Catatan Aktual, tetapi Program 1 hanya memakai BMRI, BBRI, dan ETF.`;
   }
 
   return `Tersimpan. Data ${dateLabel} belum masuk Program 1 karena di luar rentang simulasi saat ini.`;
@@ -3340,7 +3411,7 @@ function renderKalkulatorPorsi() {
       </div>
       <div class="kalc-bar-row">
         <strong>ETF</strong>
-        <div class="comp-track"><span class="comp-fill rdpu" style="width:${Math.min(etfPct, 100).toFixed(1)}%"></span></div>
+        <div class="comp-track"><span class="comp-fill etf" style="width:${Math.min(etfPct, 100).toFixed(1)}%"></span></div>
         <span class="num" style="text-align:right;">${etfPct.toFixed(1).replace(".", ",")}%</span>
       </div>
       <small style="color:var(--muted-foreground);font-size:0.74rem;">Rumus: (% = Nilai Aset / Total Portofolio × 100%)</small>
@@ -3980,7 +4051,7 @@ function setupInvestmentTabs() {
       </table>
     </div>
     <div class="investment-mini-grid" id="portfolioAnalysisSummary"></div>
-    <p class="simulator-note" id="portfolioAnalysisMeta">Nilai pasar saham menggunakan harga manual, tidak termasuk biaya transaksi/pajak. RDPU dinilai sebesar setoran tercatat sampai ada nilai aktual.</p>
+    <p class="simulator-note" id="portfolioAnalysisMeta">Nilai pasar saham menggunakan harga manual, tidak termasuk biaya transaksi/pajak. ETF dinilai sebesar setoran tercatat sampai ada nilai aktual.</p>
   `;
   analysisPanel.append(holdingsSurface);
   el.portfolioAnalysisTable = holdingsSurface.querySelector("#portfolioAnalysisTable");
@@ -4103,7 +4174,7 @@ function setupInvestmentTabs() {
   el.investmentActualMonthMeta = document.querySelector("#investmentActualMonthMeta");
   el.investmentActualBmri = document.querySelector("#investmentActualBmri");
   el.investmentActualBbri = document.querySelector("#investmentActualBbri");
-  el.investmentActualRdpu = document.querySelector("#investmentActualRdpu");
+  el.investmentActualEtf = document.querySelector("#investmentActualRdpu");
   el.investmentActualTotal = document.querySelector("#investmentActualTotal");
   el.investmentActualUsed = document.querySelector("#investmentActualUsed");
   el.investmentSaveFeedback = document.querySelector("#investmentSaveFeedback");
@@ -4120,8 +4191,8 @@ function switchInvestmentTab(tab) {
   activeInvestmentTab = ["simulator", "actual", "analysis"].includes(tab) ? tab : "simulator";
   if (isInvestmentsOnlyLayout) {
     const subtitles = {
-      simulator: "Proyeksi compounding saham, RDPU, & BTC",
-      actual: "Catatan pembelian aktual saham, RDPU, & BTC",
+      simulator: "Proyeksi compounding saham, ETF, & BTC",
+      actual: "Catatan pembelian aktual saham, ETF, & BTC",
       analysis: "Kalkulator komposisi, average down/up, & persentase aset",
     };
     const subtitleEl = document.querySelector("#topbarSubtitle");
@@ -4175,7 +4246,7 @@ function filteredInvestmentInfoStocks() {
     .filter((purchase) => year === "all" || purchase.year === Number(year));
 }
 
-function filteredInvestmentInfoRdpu() {
+function filteredInvestmentInfoEtf() {
   const year = el.investmentInfoYearFilter.value || "all";
   return state.investments.rdpuPurchases.filter((purchase) => year === "all" || purchase.year === Number(year));
 }
@@ -4206,13 +4277,13 @@ function formatInvestmentPurchaseMeta(purchase) {
 
 function updateInvestmentInfo() {
   const stockRows = filteredInvestmentInfoStocks();
-  const rdpuRows = filteredInvestmentInfoRdpu();
+  const etfRows = filteredInvestmentInfoEtf();
   const minPrice = findInvestmentByValue(stockRows, "min");
   const maxPrice = findInvestmentByValue(stockRows, "max");
   const minLots = findInvestmentByMetric(stockRows, "lots", "min");
   const maxLots = findInvestmentByMetric(stockRows, "lots", "max");
-  const minRdpu = findInvestmentByMetric(rdpuRows, "amount", "min");
-  const maxRdpu = findInvestmentByMetric(rdpuRows, "amount", "max");
+  const minEtf = findInvestmentByMetric(etfRows, "amount", "min");
+  const maxEtf = findInvestmentByMetric(etfRows, "amount", "max");
 
   el.investmentMinPrice.textContent = minPrice ? formatMoney(investmentValue(minPrice)) : "-";
   el.investmentMinPriceMeta.textContent = formatInvestmentPurchaseMeta(minPrice);
@@ -4226,10 +4297,10 @@ function updateInvestmentInfo() {
   el.investmentMaxLotsMeta.textContent = maxLots
     ? `${maxLots.ticker} - ${formatInvestmentDate(maxLots)} - ${formatMoney(investmentValue(maxLots))} total`
     : "-";
-  el.investmentMinRdpu.textContent = minRdpu ? formatMoney(minRdpu.amount) : "-";
-  el.investmentMinRdpuMeta.textContent = minRdpu ? formatInvestmentDate(minRdpu) : "-";
-  el.investmentMaxRdpu.textContent = maxRdpu ? formatMoney(maxRdpu.amount) : "-";
-  el.investmentMaxRdpuMeta.textContent = maxRdpu ? formatInvestmentDate(maxRdpu) : "-";
+  el.investmentMinEtf.textContent = minEtf ? formatMoney(minEtf.amount) : "-";
+  el.investmentMinEtfMeta.textContent = minEtf ? formatInvestmentDate(minEtf) : "-";
+  el.investmentMaxEtf.textContent = maxEtf ? formatMoney(maxEtf.amount) : "-";
+  el.investmentMaxEtfMeta.textContent = maxEtf ? formatInvestmentDate(maxEtf) : "-";
 }
 
 function filteredInvestmentChartStocks() {
@@ -4476,8 +4547,8 @@ function initEvents() {
     el.investmentStockDividend.value = formatNumberInput(el.investmentStockDividend.value);
   });
 
-  el.investmentRdpuAmount.addEventListener("input", () => {
-    el.investmentRdpuAmount.value = formatNumberInput(el.investmentRdpuAmount.value);
+  el.investmentEtfAmount.addEventListener("input", () => {
+    el.investmentEtfAmount.value = formatNumberInput(el.investmentEtfAmount.value);
   });
   el.investmentBtcAmount.addEventListener("input", () => {
     el.investmentBtcAmount.value = formatNumberInput(el.investmentBtcAmount.value);
@@ -4667,23 +4738,23 @@ function initEvents() {
     el.investmentStockCancelEdit.classList.add("hidden");
   }
 
-  function enterRdpuEditMode(purchase) {
-    editingRdpuPurchaseId = purchase.id;
-    el.investmentRdpuMonth.value = String(purchase.month);
-    el.investmentRdpuYear.value = String(purchase.year);
-    el.investmentRdpuAmount.value = isInvestmentsOnlyLayout ? formatNumberInput(purchase.amount) : String(purchase.amount);
-    el.investmentRdpuSubmit.textContent = "Update RDPU";
-    el.investmentRdpuCancelEdit.hidden = false;
-    el.investmentRdpuCancelEdit.classList.remove("hidden");
-    el.investmentRdpuForm.scrollIntoView({ behavior: "smooth", block: "center" });
+  function enterEtfEditMode(purchase) {
+    editingEtfPurchaseId = purchase.id;
+    el.investmentEtfMonth.value = String(purchase.month);
+    el.investmentEtfYear.value = String(purchase.year);
+    el.investmentEtfAmount.value = isInvestmentsOnlyLayout ? formatNumberInput(purchase.amount) : String(purchase.amount);
+    el.investmentEtfSubmit.textContent = "Update ETF";
+    el.investmentEtfCancelEdit.hidden = false;
+    el.investmentEtfCancelEdit.classList.remove("hidden");
+    el.investmentEtfForm.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
-  function exitRdpuEditMode() {
-    editingRdpuPurchaseId = null;
-    el.investmentRdpuForm.reset();
-    el.investmentRdpuSubmit.textContent = "Simpan RDPU";
-    el.investmentRdpuCancelEdit.hidden = true;
-    el.investmentRdpuCancelEdit.classList.add("hidden");
+  function exitEtfEditMode() {
+    editingEtfPurchaseId = null;
+    el.investmentEtfForm.reset();
+    el.investmentEtfSubmit.textContent = "Simpan ETF";
+    el.investmentEtfCancelEdit.hidden = true;
+    el.investmentEtfCancelEdit.classList.add("hidden");
   }
 
   el.investmentStockForm.addEventListener("submit", async (event) => {
@@ -4740,24 +4811,24 @@ function initEvents() {
     exitStockEditMode();
   });
 
-  el.investmentRdpuForm.addEventListener("submit", async (event) => {
+  el.investmentEtfForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (isWriteLocked()) return;
-    const amount = parseNumberInput(el.investmentRdpuAmount.value);
+    const amount = parseNumberInput(el.investmentEtfAmount.value);
     if (amount <= 0) {
-      alert("Nominal RDPU harus lebih dari 0.");
+      alert("Nominal ETF harus lebih dari 0.");
       return;
     }
 
-    const isEditing = Boolean(editingRdpuPurchaseId);
+    const isEditing = Boolean(editingEtfPurchaseId);
     const existing = isEditing
-      ? state.investments.rdpuPurchases.find((item) => item.id === editingRdpuPurchaseId)
+      ? state.investments.rdpuPurchases.find((item) => item.id === editingEtfPurchaseId)
       : null;
 
     const purchase = {
-      id: isEditing ? editingRdpuPurchaseId : uid("rdpu"),
-      month: Number(el.investmentRdpuMonth.value),
-      year: Number(el.investmentRdpuYear.value),
+      id: isEditing ? editingEtfPurchaseId : uid(LEGACY_DB_ETF.idPrefix),
+      month: Number(el.investmentEtfMonth.value),
+      year: Number(el.investmentEtfYear.value),
       amount,
       createdAt: existing ? existing.createdAt : new Date().toISOString(),
     };
@@ -4768,21 +4839,22 @@ function initEvents() {
           state.investments.rdpuPurchases = state.investments.rdpuPurchases.map((item) =>
             item.id === purchase.id ? purchase : item,
           );
+          state.investments.etfPurchases = state.investments.rdpuPurchases;
         } else {
           state.investments.rdpuPurchases.push(purchase);
         }
-        exitRdpuEditMode();
+        exitEtfEditMode();
       },
-      () => persistRdpuPurchase(purchase),
+      () => persistEtfPurchase(purchase),
       {
-        errorStatus: isEditing ? "Update RDPU cloud gagal" : "Simpan RDPU cloud gagal",
-        onSuccess: () => showInvestmentSaveFeedback(purchase, "rdpu"),
+        errorStatus: isEditing ? "Update ETF cloud gagal" : "Simpan ETF cloud gagal",
+        onSuccess: () => showInvestmentSaveFeedback(purchase, "etf"),
       },
     );
   });
 
-  el.investmentRdpuCancelEdit.addEventListener("click", () => {
-    exitRdpuEditMode();
+  el.investmentEtfCancelEdit.addEventListener("click", () => {
+    exitEtfEditMode();
   });
 
   el.investmentStockTable.addEventListener("click", async (event) => {
@@ -4810,27 +4882,28 @@ function initEvents() {
     );
   });
 
-  el.investmentRdpuTable.addEventListener("click", async (event) => {
+  el.investmentEtfTable.addEventListener("click", async (event) => {
     if (isWriteLocked()) return;
-    const editId = event.target.dataset.editRdpuPurchase;
+    const editId = event.target.dataset.editEtfPurchase;
     if (editId) {
       const purchase = state.investments.rdpuPurchases.find((item) => item.id === editId);
-      if (purchase) enterRdpuEditMode(purchase);
+      if (purchase) enterEtfEditMode(purchase);
       return;
     }
 
-    const id = event.target.dataset.deleteRdpuPurchase;
+    const id = event.target.dataset.deleteEtfPurchase;
     if (!id) return;
 
     await runInvestmentWrite(
       () => {
-        if (editingRdpuPurchaseId === id) exitRdpuEditMode();
+        if (editingEtfPurchaseId === id) exitEtfEditMode();
         state.investments.rdpuPurchases = state.investments.rdpuPurchases.filter((purchase) => purchase.id !== id);
+        state.investments.etfPurchases = state.investments.rdpuPurchases;
       },
-      () => deleteRdpuPurchaseRemote(id),
+      () => deleteEtfPurchaseRemote(id),
       {
-        errorStatus: "Hapus RDPU cloud gagal",
-        onSuccess: () => { if (isInvestmentsOnlyLayout) showToast("Catatan RDPU dihapus.", "info"); },
+        errorStatus: "Hapus ETF cloud gagal",
+        onSuccess: () => { if (isInvestmentsOnlyLayout) showToast("Catatan ETF dihapus.", "info"); },
       },
     );
   });

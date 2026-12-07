@@ -6,11 +6,11 @@
 
 ## 1. Ringkasan Produk
 
-Aplikasi web investasi berbasis HTML/CSS/JavaScript murni (**tanpa build step**) untuk proyeksi compounding dan pencatatan aktual portofolio saham (`BMRI`, `BBRI`, serta emiten tambahan), **RDPU**, dan **BTC**.
+Aplikasi web investasi berbasis HTML/CSS/JavaScript murni (**tanpa build step**) untuk proyeksi compounding dan pencatatan aktual portofolio saham (`BMRI`, `BBRI`, serta emiten tambahan), **ETF**, dan **BTC**.
 
 - **Keputusan Produk Final**: Antarmuka utama ([`index.html`](index.html)) **hanya memuat tab Investasi** dengan 3 sub-tab:
   1. **Program 1 — Proyeksi Simulator**: simulasi bulanan (`180` bulan default / `1–50` tahun), sinkronisasi override dari Program 2, grafik pertumbuhan, komposisi aset akhir, serta ringkasan jalur likuidasi/keep-lot & milestone.
-  2. **Program 2 — Catatan Aktual**: ledger pencatatan pembelian Saham, RDPU, dan BTC per bulan/tahun beserta grafik historis, informasi ekstrem, dan akumulasi tahunan.
+  2. **Program 2 — Catatan Aktual**: ledger pencatatan pembelian Saham, ETF, dan BTC per bulan/tahun beserta grafik historis, informasi ekstrem, dan akumulasi tahunan.
   3. **Tools — Analisis & Kalkulator**: 3 kalkulator mandiri (*Kalkulator Komposisi*, *Average Down / Up*, dan *Simulator Persentase Aset*).
 - Tab **Dashboard**, **Transaksi**, **Kategori**, dan **Decision Desk** sengaja dihapus dari UI utama.
 - Card **Posisi Portofolio Aktual** dihapus dari UI Tools sesuai keputusan produk; fungsi hitung [`calculatePortfolioAnalysis()`](app.js#L2852) dan renderer [`renderPortfolioAnalysis()`](app.js#L2906) tetap dipertahankan utuh di [`app.js`](app.js) tanpa dipanggil oleh UI baru.
@@ -27,7 +27,7 @@ Aplikasi web investasi berbasis HTML/CSS/JavaScript murni (**tanpa build step**)
 | **Client SDK** | `@supabase/supabase-js@2.119.0` (CDN pinned) | Koneksi REST & Realtime WebSocket channel `"catatan-kas-realtime"` |
 | **Database & Realtime** | Supabase (PostgreSQL + RLS) | Konfigurasi `url` & `anonKey` di [`supabase-config.js`](supabase-config.js) |
 | **Hosting / Deploy** | Vercel Static Hosting | Framework preset `Other`, root `.`, deploy otomatis dari Git |
-| **Cache Offline** | `localStorage` (`"catatan-kas-v1"`) | Fallback **read-only** saat Supabase gagal terhubung |
+| **Cache Offline** | `localStorage` (`"catatan-kas-etf-v1"`) | Migrasi sekali jalan non-destruktif dari `"catatan-kas-v1"`; fallback **read-only** saat Supabase gagal terhubung |
 
 ---
 
@@ -68,14 +68,14 @@ Seluruh rumus dan konstanta inti diverifikasi dengan `node verify-formulas.js _a
 | `CORE_STOCKS` | `6e48a7906c46` | Emiten inti simulator Program 1 (`["BMRI", "BBRI"]`) |
 | `SELLING_FEE_RATE` | `baa728881224` | Fee jual saham saat likuidasi (`0.0035` / `0,35%`) |
 | `DEFAULT_SIMULATOR_CONFIG` | `6ac2c5c3759d` | Parameter awal simulator (setoran `1.100.000`, mulai `6/2026`, alokasi `80%`, dst.) |
-| `simulateInvestment()` | `9d952a9b45ee` | Mesin simulasi bulanan & agregasi tahunan saham/RDPU/BTC + override Program 2 |
+| `simulateInvestment()` | `9d952a9b45ee` | Mesin simulasi bulanan & agregasi tahunan saham/ETF/BTC + override Program 2 |
 | `buyCustomLotsWithDividendPolicy()` | `718c407b6c06` | Pembelian mode *custom lot* dengan kebijakan reinvestasi dividen |
 | `buyAffordableCustomLots()` | `8e8e7c61ab81` | Alokasi pembelian lot sesuai target & kecukupan kas |
 | `buyRepeatingCustomLots()` | `1ebef511b0c4` | Pembelian lot tambahan bergilir dari sisa kas dividen |
 | `dividendPerShare()` | `58a9f233943e` | Proyeksi dividen/lembar per tahun dengan *dividend growth* |
 | `applyAnnualPriceChange()` | `b5a6e68894a3` | Perubahan harga saham tahunan majemuk |
-| `actualInvestmentForSimulationMonth()` | `1ce4af977771` | Agregasi catatan aktual Program 2 (`BMRI`, `BBRI`, `RDPU`, `BTC`) per bulan/tahun |
-| `calculateInvestmentSummary()` | `c3d3fac9b8f3` | Ringkasan total modal, lot, saham, RDPU, BTC, dan rekap tahunan Program 2 |
+| `actualInvestmentForSimulationMonth()` | `1ce4af977771` | Agregasi catatan aktual Program 2 (`BMRI`, `BBRI`, `ETF`, `BTC`) per bulan/tahun |
+| `calculateInvestmentSummary()` | `c3d3fac9b8f3` | Ringkasan total modal, lot, saham, ETF, BTC, dan rekap tahunan Program 2 |
 | `avgSimCalcScenario()` | `22c54c748224` | Weighted average harga & total lot baru untuk *Average Down / Up* |
 | `avgSimRiskOpinion()` | `2146248346a9` | Kategori tingkat risiko (`aman`, `warn`, `danger`) berdasarkan `%` perubahan average |
 | `calculatePortfolioAnalysis()` | `26fd10e9c90b` | Hitung posisi portofolio aktual (tetap utuh, UI card dihapus) |
@@ -102,7 +102,7 @@ Ditambahkan untuk card & badge desain mockup di `app.js`:
    - **Nilai Bersih Setelah Fee (`#stratLiqNet`)**: `result.finalAsset - result.sellingFee`
    - **ROI Bersih (`#stratRoiBadge`)**: `result.totalContribution > 0 ? (result.netProfit / result.totalContribution) * 100 : 0` (tooltip menjelaskan berbasis *net profit* setelah fee jual `0,35%`).
    - **Estimasi Dividen / Bulan (`#stratKeepMonthly`)**: `result.passiveIncomeFinalYear / 12`
-   - **Cadangan RDPU + BTC (`#stratKeepReserve`)**: `result.rdpuBalance + result.btcBalance`
+   - **Cadangan ETF + BTC (`#stratKeepReserve`)**: `result.rdpuBalance + result.btcBalance`
    - **Milestone (`#milestoneStrip`)**: Mengambil maksimal 3 titik dari `result.yearlyRows` (`clampNumber` + `Set` agar aman untuk horizon `< 3` tahun tanpa indeks `-1` / elemen kosong; tampil `"Belum ada data milestone."` bila 0 baris). Setiap pill menampilkan `portfolioValue`, rasio `portfolioValue / Math.max(totalContribution, 1)`, dan `annualDividends`.
 3. **Ringkasan Akordeon (`#acc01Summary`–`#acc04Summary`)**: Pemformatan teks langsung dari `inputs` simulator (`monthlyDeposit`, `btcMonthlyContribution`, `yearsCount`, `purchaseMode`, `stockAllocation`, `priceChangeEnabled`, `rdpuReturnAnnual`, `btcReturnAnnual`, `dividendGrowthAnnual`).
 4. **Format Singkat 5 KPI Program 1 (`fmtCompact()` & `setProgramKpiValue()`, Disetujui User — C2 Opsi a)**:
@@ -123,7 +123,7 @@ Ditambahkan untuk card & badge desain mockup di `app.js`:
    │     investment_settings, investment_tickers, stock_purchases, rdpu_purchases, btc_purchases
    │     (Tabel categories & transactions DILEWATI total; tidak ada SELECT/subscribe/upsert trx_demo_1/2)
    ├── Realtime subscribe pada 5 tabel investasi via channel "catatan-kas-realtime"
-   ├── Simpan snapshot ke localStorage key "catatan-kas-v1" hanya saat sync cloud berhasil
+   ├── Simpan snapshot ke localStorage key "catatan-kas-etf-v1" (migrasi sekali jalan non-destruktif dari "catatan-kas-v1") hanya saat sync cloud berhasil
    │
    ▼  (jika Supabase offline / gagal dimuat)
 [setOfflineReadOnlyMode(true)]
@@ -141,7 +141,7 @@ Skema didefinisikan di [`supabase-schema.sql`](supabase-schema.sql) (7 tabel):
 - `investment_settings` (`id = 'default'`, `horizon_years`, `simulator_config` JSONB)
 - `investment_tickers` (`symbol` PK; default `'BMRI'`, `'BBRI'`)
 - `stock_purchases` (`id`, `ticker`, `month`, `year`, `lot_price`, `lots`, `created_at`)
-- `rdpu_purchases` (`id`, `month`, `year`, `amount`, `created_at`)
+- `rdpu_purchases` (`id`, `month`, `year`, `amount`, `created_at`) — *Fase 1 dipertahankan sebagai kontrak fisik DB produksi via adapter `LEGACY_DB_ETF` (`table: "rdpu_purchases"`, `configReturnKey: "rdpuReturnAnnual"`, `idPrefix: "rdpu"`); migrasi Fase 2 memakai pola Expand/Contract.*
 - `btc_purchases` (`id`, `month`, `year`, `amount`, `created_at`) — *Catatan: jika tabel `public.btc_purchases` belum dibuat di project Supabase (HTTP `404` / kode `42P01`), `isMissingInvestmentTableError()` otomatis fallback membaca/menulis ke `investment_settings.simulator_config.btcPurchases`.*
 
 ### Audit RLS — **RISIKO TINGGI**
@@ -164,8 +164,8 @@ Seluruh 7 tabel di [`supabase-schema.sql`](supabase-schema.sql) mengaktifkan Row
 
 1. **Bug `hasLegacyActual` (Sengaja Dibiarkan Sesuai Kode Asli)**:
    - **Lokasi**: [`actualInvestmentForSimulationMonth()` (`app.js:1467`)](app.js#L1467) dan [`simulateInvestment()` (`app.js:1795-1824`)](app.js#L1795-L1824).
-   - **Perilaku sekarang**: `hasLegacyActual: bmriLots > 0 || bbriLots > 0 || rdpuAmount > 0`. Jika pada suatu bulan user hanya mencatat pembelian `RDPU` tanpa catatan saham (`bmriLots === 0 && bbriLots === 0 && rdpuAmount > 0`), `hasLegacyActual` tetap `true`, sehingga pembelian saham simulasi serta perhitungan dividen bulan Mei pada bulan tersebut ikut dilewati (bernilai `0`).
-   - **Perilaku yang diharapkan sesuai teks UI**: Override seharusnya bekerja per jenis aset (catatan `RDPU` hanya mengganti porsi `RDPU` bulan itu, sementara pembelian saham simulasi & dividen Mei tetap berjalan).
+   - **Perilaku sekarang**: `hasLegacyActual: bmriLots > 0 || bbriLots > 0 || rdpuAmount > 0`. Jika pada suatu bulan user hanya mencatat pembelian `ETF` tanpa catatan saham (`bmriLots === 0 && bbriLots === 0 && rdpuAmount > 0`), `hasLegacyActual` tetap `true`, sehingga pembelian saham simulasi serta perhitungan dividen bulan Mei pada bulan tersebut ikut dilewati (bernilai `0`).
+   - **Perilaku yang diharapkan sesuai teks UI**: Override seharusnya bekerja per jenis aset (catatan `ETF` hanya mengganti porsi `ETF` bulan itu, sementara pembelian saham simulasi & dividen Mei tetap berjalan).
    - **Status**: Dibiarkan identik dengan `_asli/app.js` untuk menjaga paritas rumus selama migrasi; direncanakan untuk diperbaiki pada **task terpisah** setelah migrasi selesai.
 2. **Batasan Desain Emiten Non-`BMRI`/`BBRI` di Program 1**:
    - Emiten tambahan yang ditambahkan user di Program 2 (mis. `BBCA`) tersimpan di `investment_tickers` & `stock_purchases` serta terhitung pada KPI/grafik/akumulasi **Program 2**, namun **tidak dimasukkan** dalam perhitungan proyeksi **Program 1** (`actualInvestmentForSimulationMonth()` dan `simulateInvestment()` hanya memodelkan `CORE_STOCKS = ["BMRI", "BBRI"]`).
@@ -176,6 +176,11 @@ Seluruh 7 tabel di [`supabase-schema.sql`](supabase-schema.sql) mengaktifkan Row
 4. **Overflow 5 KPI Program 1 pada Mockup Asli (`mockup-investasi.html`) untuk Angka 9+ Digit**:
    - **Masalah di `mockup-investasi.html` asli**: Pada desktop `1440×900`, `.kpi-grid` Program 1 menempatkan 5 kartu sejajar (`clientWidth` teks ~`103px`) di sebelah panel `Parameter Simulasi` (`380px`). Dengan `.kpi-value` `1.18rem` (`18.88px`), angka penuh 9+ digit seperti `Rp 377.451.000` / `Rp 795.545.464` pada mockup asli pun meluber keluar batas kartu (`scrollWidth` `142–153px`).
    - **Solusi yang disetujui (C2 Opsi a)**: `index.html` tetap mempertahankan `.kpi-value` `1.18rem` dan grid 5 kolom persis mockup, sementara tampilan teks 5 KPI Program 1 dipendekkan via `fmtCompact()` + `title` penuh di [`app.js`](app.js#L1161-L1185).
+5. **Rename `RDPU -> ETF` Fase 1 (Kontrak Legacy, Rumus Terkunci, & Tindak Lanjut)**:
+   - **Adapter DB & Storage Legacy**: UI aktif memakai label `ETF`, DOM `#etf*`, `.comp-fill.etf`, dan kunci penyimpanan `"catatan-kas-etf-v1"`, sementara tabel produksi `rdpu_purchases` dan key JSONB `rdpuReturnAnnual` dipusatkan lewat adapter `LEGACY_DB_ETF` (`app.js`) dan dipetakan ke `etfReturnAnnual` / `etfPurchases` di batas baca data.
+   - **5 Item Rumus Terkunci (`verify-formulas.js` 16/18 OK)**: Identifier `rdpu*` di dalam `DEFAULT_SIMULATOR_CONFIG`, `actualInvestmentForSimulationMonth()`, `simulateInvestment()`, `calculatePortfolioAnalysis()`, dan `calculateInvestmentSummary()` dipertahankan utuh di Fase 1 dengan komentar `// rdpu* = ETF (nama legacy)` tepat di atas deklarasinya.
+   - **Tindak Lanjut Terpisah — Default `4.14` vs Produksi `10`**: Konstanta `DEFAULT_SIMULATOR_CONFIG.rdpuReturnAnnual` & fallback `readSimulationInputs()` masih bernilai `4.14` (asumsi RDPU lama), sedangkan `simulator_config.rdpuReturnAnnual` di Supabase produksi bernilai **`10`** (`app.js` menjaga agar `10` tidak tertimpa oleh default `4.14`).
+   - **Konfirmasi Terbuka**: Pastikan apakah istilah `ETF` di *Tools → Kalkulator Komposisi* (`#kalcEtf`) memang mengacu ke instrumen yang sama dengan holding ETF program, apakah folder proyek ini merupakan salinan live deploy, dan apakah [`index-legacy.html`](index-legacy.html) masih dibuka.
 
 ---
 

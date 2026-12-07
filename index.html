@@ -1224,7 +1224,7 @@
 
       .comp-fill.bmri { background: #2563eb; }
       .comp-fill.bbri { background: #0ea5e9; }
-      .comp-fill.rdpu { background: #059669; }
+      .comp-fill.etf { background: #059669; }
       .comp-fill.btc  { background: #d97706; }
 
       .comp-sub {
@@ -1780,7 +1780,7 @@
           <strong class="num" id="sidebarModalValue">Memuat...</strong>
           <div class="sidebar-breakdown">
             <div><span>Saham</span><span class="num" id="sideStockVal">—</span></div>
-            <div><span>RDPU</span><span class="num" id="sideRdpuVal">—</span></div>
+            <div><span>ETF</span><span class="num" id="sideEtfVal">—</span></div>
             <div><span>BTC</span><span class="num" id="sideBtcVal">—</span></div>
           </div>
         </div>
@@ -1800,7 +1800,7 @@
             </button>
             <div class="topbar-titles">
               <h2>Investasi</h2>
-              <p id="topbarSubtitle">Proyeksi compounding saham, RDPU, &amp; BTC</p>
+              <p id="topbarSubtitle">Proyeksi compounding saham, ETF, &amp; BTC</p>
             </div>
           </div>
 
@@ -1963,7 +1963,7 @@
                         <label class="switch-row">
                           <span class="switch-copy">
                             <strong>Reinvest dividen setelah target</strong>
-                            <small>ON: beli lot tambahan. OFF: ke RDPU.</small>
+                            <small>ON: beli lot tambahan. OFF: ke ETF.</small>
                           </span>
                           <input class="switch-input" id="simReinvestCustomDividends" type="checkbox" />
                         </label>
@@ -1991,7 +1991,7 @@
                           <div class="mini-stat"><span>BMRI terbeli</span><strong class="num" id="customBmriOut">—</strong></div>
                           <div class="mini-stat"><span>BBRI terbeli</span><strong class="num" id="customBbriOut">—</strong></div>
                           <div class="mini-stat"><span>Total saham</span><strong class="num" id="customStockOut">—</strong></div>
-                          <div class="mini-stat"><span>Masuk RDPU</span><strong class="num" id="customRdpuOut">—</strong></div>
+                          <div class="mini-stat"><span>Masuk ETF</span><strong class="num" id="customEtfOut">—</strong></div>
                         </div>
                         <span class="field-hint" id="customLotStatus">—</span>
                       </div>
@@ -2000,14 +2000,14 @@
                       <div class="subpanel">
                         <div class="field">
                           <label for="simStockAllocation">
-                            <span>Alokasi Saham vs RDPU</span>
-                            <span class="num"><strong id="simAllocLabel">—</strong> / <span id="simRdpuAllocLabel">—</span></span>
+                            <span>Alokasi Saham vs ETF</span>
+                            <span class="num"><strong id="simAllocLabel">—</strong> / <span id="simEtfAllocLabel">—</span></span>
                           </label>
                           <input class="slider" id="simStockAllocation" type="range" min="0" max="100" step="1" />
                         </div>
                         <div class="mini-stat-grid">
                           <div class="mini-stat"><span>Nominal Saham</span><strong class="num" id="simStockAllocAmount">—</strong></div>
-                          <div class="mini-stat"><span>Nominal RDPU</span><strong class="num" id="simRdpuAllocAmount">—</strong></div>
+                          <div class="mini-stat"><span>Nominal ETF</span><strong class="num" id="simEtfAllocAmount">—</strong></div>
                         </div>
                       </div>
 
@@ -2070,8 +2070,8 @@
                     <div class="param-acc-body">
                       <div class="input-triple">
                         <div class="field">
-                          <label for="simRdpuReturn">RDPU %/Thn</label>
-                          <input class="input num" id="simRdpuReturn" type="number" min="0" step="0.01" />
+                          <label for="simEtfReturn">ETF %/Thn</label>
+                          <input class="input num" id="simEtfReturn" type="number" min="0" step="0.01" />
                         </div>
                         <div class="field">
                           <label for="simBtcReturn">BTC %/Thn</label>
@@ -2108,7 +2108,7 @@
                   <article class="kpi-card hero-kpi">
                     <span class="kpi-label">Aset Akhir <span class="badge badge-emerald" id="kpiMultiple" title="Rasio Aset Akhir (bruto sebelum fee jual) terhadap Total Modal">—</span></span>
                     <strong class="kpi-value positive num" id="kpiFinalAsset">—</strong>
-                    <small class="kpi-sub">saham + RDPU + BTC</small>
+                    <small class="kpi-sub">saham + ETF + BTC</small>
                   </article>
                   <article class="kpi-card">
                     <span class="kpi-label">Keuntungan Bersih</span>
@@ -2149,7 +2149,7 @@
                   <div class="card-header">
                     <div>
                       <h3 class="card-title">Posisi Akhir &amp; Komposisi Aset</h3>
-                      <p class="card-description">Distribusi akhir lot saham, saldo RDPU, dan BTC di akhir periode.</p>
+                      <p class="card-description">Distribusi akhir lot saham, saldo ETF, dan BTC di akhir periode.</p>
                     </div>
                   </div>
                   <div class="card-content field-group">
@@ -2165,9 +2165,9 @@
                         <span class="comp-sub num" id="posBbriVal">—</span>
                       </div>
                       <div class="comp-item">
-                        <div class="comp-head"><strong>RDPU</strong><span class="num" id="posRdpuShare">—</span></div>
-                        <div class="comp-track"><span class="comp-fill rdpu" id="posRdpuBar" style="width:0%"></span></div>
-                        <span class="comp-sub num" id="posRdpuVal">—</span>
+                        <div class="comp-head"><strong>ETF</strong><span class="num" id="posEtfShare">—</span></div>
+                        <div class="comp-track"><span class="comp-fill etf" id="posEtfBar" style="width:0%"></span></div>
+                        <span class="comp-sub num" id="posEtfVal">—</span>
                       </div>
                       <div class="comp-item">
                         <div class="comp-head"><strong>BTC</strong><span class="num" id="posBtcShare">—</span></div>
@@ -2179,8 +2179,8 @@
                     <div class="mini-stat-grid cols-4">
                       <div class="mini-stat"><span>Fee jual saham</span><strong class="num" id="statSellingFee">—</strong></div>
                       <div class="mini-stat"><span>Dividen cair total</span><strong class="num" id="statTotalDividends">—</strong></div>
-                      <div class="mini-stat"><span>Setoran RDPU total</span><strong class="num" id="statTotalRdpu">—</strong></div>
-                      <div class="mini-stat"><span>Return RDPU</span><strong class="num" id="statRdpuGain">—</strong></div>
+                      <div class="mini-stat"><span>Setoran ETF total</span><strong class="num" id="statTotalEtf">—</strong></div>
+                      <div class="mini-stat"><span>Return ETF</span><strong class="num" id="statEtfGain">—</strong></div>
                     </div>
                   </div>
                 </section>
@@ -2213,7 +2213,7 @@
                         </div>
                         <div class="strategy-metrics">
                           <div><span>Dividen / Bulan (Est.)</span><strong class="num" id="stratKeepMonthly">—</strong></div>
-                          <div><span>Cadangan RDPU + BTC</span><strong class="num" id="stratKeepReserve">—</strong></div>
+                          <div><span>Cadangan ETF + BTC</span><strong class="num" id="stratKeepReserve">—</strong></div>
                         </div>
                       </div>
                     </div>
@@ -2228,7 +2228,7 @@
               <div class="card-header">
                 <div>
                   <h3 class="card-title">Riwayat Tahunan</h3>
-                  <p class="card-description" id="historyDesc">Override bersifat per aset: catatan aktual saham, RDPU, atau BTC hanya mengganti aset itu pada bulan tercatat.</p>
+                  <p class="card-description" id="historyDesc">Override bersifat per aset: catatan aktual saham, ETF, atau BTC hanya mengganti aset itu pada bulan tercatat.</p>
                 </div>
               </div>
               <div class="card-content">
@@ -2246,9 +2246,9 @@
                         <th class="right">Harga BBRI</th>
                         <th class="right">Lot BBRI</th>
                         <th class="right">Dividen Cair</th>
-                        <th class="right">Setoran RDPU</th>
-                        <th class="right">Return RDPU</th>
-                        <th class="right">Saldo RDPU</th>
+                        <th class="right">Setoran ETF</th>
+                        <th class="right">Return ETF</th>
+                        <th class="right">Saldo ETF</th>
                         <th class="right">Total Portofolio</th>
                       </tr>
                     </thead>
@@ -2263,7 +2263,7 @@
               <div class="card-header">
                 <div>
                   <h3 class="card-title">Pembelian dari Dividen</h3>
-                  <p class="card-description">Lot saham dan RDPU yang dibeli dari dividen cair maupun sumber dividen aktual Program 2.</p>
+                  <p class="card-description">Lot saham dan ETF yang dibeli dari dividen cair maupun sumber dividen aktual Program 2.</p>
                 </div>
               </div>
               <div class="card-content">
@@ -2275,7 +2275,7 @@
                         <th class="right">Dividen Cair</th>
                         <th>Saham Terbeli dari Dividen</th>
                         <th class="right">Dividen Dipakai</th>
-                        <th class="right">Sisa ke RDPU</th>
+                        <th class="right">Sisa ke ETF</th>
                         <th>Aktual Program 2</th>
                       </tr>
                     </thead>
@@ -2294,7 +2294,7 @@
               <div class="card-header" style="padding-bottom:15px;">
                 <div>
                   <h3 class="card-title">Ledger Pembelian Aktual</h3>
-                  <p class="card-description">Catat pembelian saham, RDPU, &amp; BTC per bulan; bulan tercatat otomatis menyinkron ke Program 1.</p>
+                  <p class="card-description">Catat pembelian saham, ETF, &amp; BTC per bulan; bulan tercatat otomatis menyinkron ke Program 1.</p>
                 </div>
                 <div class="row-actions">
                   <div class="field" style="width:110px;">
@@ -2314,7 +2314,7 @@
               </div>
               <div class="actual-month-stat"><span>BMRI</span><strong class="num" id="actualMonthBmri">—</strong></div>
               <div class="actual-month-stat"><span>BBRI</span><strong class="num" id="actualMonthBbri">—</strong></div>
-              <div class="actual-month-stat"><span>RDPU</span><strong class="num" id="actualMonthRdpu">—</strong></div>
+              <div class="actual-month-stat"><span>ETF</span><strong class="num" id="actualMonthEtf">—</strong></div>
               <div class="actual-month-stat"><span>Total Aktual</span><strong class="num positive" id="actualMonthTotal">—</strong></div>
             </div>
 
@@ -2335,14 +2335,14 @@
                 <small class="kpi-sub">jumlah lot semua saham</small>
               </article>
               <article class="kpi-card">
-                <span class="kpi-label">Akumulasi RDPU</span>
-                <strong class="kpi-value num" id="actKpiRdpu">—</strong>
-                <small class="kpi-sub">total nominal beli RDPU</small>
+                <span class="kpi-label">Akumulasi ETF</span>
+                <strong class="kpi-value num" id="actKpiEtf">—</strong>
+                <small class="kpi-sub">total nominal beli ETF</small>
               </article>
               <article class="kpi-card hero-kpi">
                 <span class="kpi-label">Total Modal Tercatat</span>
                 <strong class="kpi-value positive num" id="actKpiPortfolio">—</strong>
-                <small class="kpi-sub">saham + RDPU + BTC tercatat</small>
+                <small class="kpi-sub">saham + ETF + BTC tercatat</small>
               </article>
             </div>
 
@@ -2401,26 +2401,26 @@
                 <section class="card">
                   <div class="card-header">
                     <div>
-                      <h3 class="card-title">Pembelian RDPU</h3>
-                      <p class="card-description">Nominal RDPU dicatat per bulan dan tahun.</p>
+                      <h3 class="card-title">Pembelian ETF</h3>
+                      <p class="card-description">Nominal ETF dicatat per bulan dan tahun.</p>
                     </div>
                   </div>
                   <div class="card-content field-group">
-                    <form id="rdpuForm" class="subpanel">
+                    <form id="etfForm" class="subpanel">
                       <div class="input-triple">
-                        <div class="field"><label for="rdpuFormMonth">Bulan</label><select class="select" id="rdpuFormMonth"></select></div>
-                        <div class="field"><label for="rdpuFormYear">Tahun</label><select class="select" id="rdpuFormYear"></select></div>
-                        <div class="field"><label for="rdpuFormAmount">Nominal (Rp)</label><input class="input num" id="rdpuFormAmount" type="text" inputmode="numeric" placeholder="0" /></div>
+                        <div class="field"><label for="etfFormMonth">Bulan</label><select class="select" id="etfFormMonth"></select></div>
+                        <div class="field"><label for="etfFormYear">Tahun</label><select class="select" id="etfFormYear"></select></div>
+                        <div class="field"><label for="etfFormAmount">Nominal (Rp)</label><input class="input num" id="etfFormAmount" type="text" inputmode="numeric" placeholder="0" /></div>
                       </div>
                       <div class="row-actions">
-                        <button class="btn btn-primary btn-sm" id="rdpuFormSubmit" type="submit">Simpan RDPU</button>
-                        <button class="btn btn-outline btn-sm hidden" id="rdpuFormCancel" type="button">Batal</button>
+                        <button class="btn btn-primary btn-sm" id="etfFormSubmit" type="submit">Simpan ETF</button>
+                        <button class="btn btn-outline btn-sm hidden" id="etfFormCancel" type="button">Batal</button>
                       </div>
                     </form>
                     <div class="table-wrap scroll-y" style="max-height:190px;">
                       <table>
                         <thead><tr><th>Bulan</th><th class="right">Nominal</th><th class="right">Aksi</th></tr></thead>
-                        <tbody id="actualRdpuBody"></tbody>
+                        <tbody id="actualEtfBody"></tbody>
                       </table>
                     </div>
                   </div>
@@ -2478,7 +2478,7 @@
                 <div class="card-header">
                   <div>
                     <h3 class="card-title">Informasi Pembelian</h3>
-                    <p class="card-description">Ekstrem harga, lot, &amp; nominal RDPU sesuai filter.</p>
+                    <p class="card-description">Ekstrem harga, lot, &amp; nominal ETF sesuai filter.</p>
                   </div>
                   <div class="row-actions" style="gap:8px;">
                     <select class="select" id="infoTickerFilter" style="width:110px;height:32px;"></select>
@@ -2497,10 +2497,10 @@
                       </div>
                     </div>
                     <div class="field-group">
-                      <span class="field-label">RDPU</span>
+                      <span class="field-label">ETF</span>
                       <div class="info-cards-2x2" style="grid-template-columns:1fr;">
-                        <div class="mini-stat"><span>Nominal Terendah</span><strong class="num" id="infoMinRdpu">-</strong><small class="field-hint" id="infoMinRdpuMeta">-</small></div>
-                        <div class="mini-stat"><span>Nominal Terbesar</span><strong class="num" id="infoMaxRdpu">-</strong><small class="field-hint" id="infoMaxRdpuMeta">-</small></div>
+                        <div class="mini-stat"><span>Nominal Terendah</span><strong class="num" id="infoMinEtf">-</strong><small class="field-hint" id="infoMinEtfMeta">-</small></div>
+                        <div class="mini-stat"><span>Nominal Terbesar</span><strong class="num" id="infoMaxEtf">-</strong><small class="field-hint" id="infoMaxEtfMeta">-</small></div>
                       </div>
                     </div>
                   </div>
@@ -2511,7 +2511,7 @@
                 <div class="card-header">
                   <div>
                     <h3 class="card-title">Akumulasi Tahunan</h3>
-                    <p class="card-description">Ringkasan total pembelian saham, lot, RDPU, &amp; setoran BTC per tahun sesuai horizon.</p>
+                    <p class="card-description">Ringkasan total pembelian saham, lot, ETF, &amp; setoran BTC per tahun sesuai horizon.</p>
                   </div>
                 </div>
                 <div class="card-content">
@@ -2522,7 +2522,7 @@
                           <th>Tahun</th>
                           <th class="right">Pembelian Saham</th>
                           <th class="right">Total Lot</th>
-                          <th class="right">Pembelian RDPU</th>
+                          <th class="right">Pembelian ETF</th>
                           <th class="right">Setoran BTC</th>
                           <th class="right">Total Tahun Ini</th>
                         </tr>

@@ -10,9 +10,9 @@ Web UI statis untuk pencatatan pemasukan dan pengeluaran. Bisa berjalan lokal di
 - Ringkasan pemasukan, pengeluaran, selisih saldo, dan rata-rata harian per bulan.
 - Chart nominal setiap tab per bulan untuk pemasukan dan pengeluaran.
 - Daftar tab terbesar dan aktivitas terbaru.
-- Simulator jangka waktu 1–50 tahun; alokasi saham/RDPU tetap berjalan seperti sebelumnya.
+- Simulator jangka waktu 1–50 tahun; alokasi saham/ETF tetap berjalan seperti sebelumnya.
 - Setoran BTC bulanan dan asumsi return BTC terpisah; catatan aktual BTC mengganti nominal BTC pada bulan itu saja.
-- Catatan pembelian saham, RDPU, dan BTC dengan ringkasan tahunan, sinkron Supabase, dan ekspor/impor JSON.
+- Catatan pembelian saham, ETF, dan BTC dengan ringkasan tahunan, sinkron Supabase, dan ekspor/impor JSON.
 - Kalkulator dan analisis portofolio pribadi tetap tersedia.
 - Export JSON, export CSV, import JSON, dan reset data.
 - Data tersimpan lokal di browser memakai `localStorage`.

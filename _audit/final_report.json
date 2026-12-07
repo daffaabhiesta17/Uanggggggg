@@ -1,0 +1,1757 @@
+{
+  "kpiOverflow": {
+    "d1440": {
+      "p1": [
+        {
+          "id": "kpiTotalContribution",
+          "visible": true,
+          "text": "Rp 212,0 jt",
+          "title": "Rp 211.952.003",
+          "fontSize": "18.88px",
+          "elRight": 795,
+          "cardRight": 811,
+          "scrollW": 103,
+          "clientW": 103,
+          "overflows": false
+        },
+        {
+          "id": "kpiFinalAsset",
+          "visible": true,
+          "text": "Rp 408,9 jt",
+          "title": "Rp 408.916.428",
+          "fontSize": "18.88px",
+          "elRight": 943,
+          "cardRight": 959,
+          "scrollW": 103,
+          "clientW": 103,
+          "overflows": false
+        },
+        {
+          "id": "kpiNetProfit",
+          "visible": true,
+          "text": "Rp 195,8 jt",
+          "title": "Rp 195.849.780",
+          "fontSize": "18.88px",
+          "elRight": 1090,
+          "cardRight": 1106,
+          "scrollW": 103,
+          "clientW": 103,
+          "overflows": false
+        },
+        {
+          "id": "kpiPassiveIncome",
+          "visible": true,
+          "text": "Rp 35,7 jt",
+          "title": "Rp 35.685.297",
+          "fontSize": "18.88px",
+          "elRight": 1238,
+          "cardRight": 1254,
+          "scrollW": 103,
+          "clientW": 103,
+          "overflows": false
+        },
+        {
+          "id": "kpiBtcValue",
+          "visible": true,
+          "text": "Rp 1,07 jt",
+          "title": "Rp 1.068.000",
+          "fontSize": "18.88px",
+          "elRight": 1385,
+          "cardRight": 1401,
+          "scrollW": 103,
+          "clientW": 103,
+          "overflows": false
+        },
+        {
+          "id": "actKpiBtc",
+          "visible": false,
+          "text": "Rp 1.068.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiStock",
+          "visible": false,
+          "text": "Rp 8.994.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiLots",
+          "visible": false,
+          "text": "26 lot",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiRdpu",
+          "visible": false,
+          "text": "Rp 9.390.003",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiPortfolio",
+          "visible": false,
+          "text": "Rp 19.452.003",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        }
+      ],
+      "p2": [
+        {
+          "id": "kpiTotalContribution",
+          "visible": false,
+          "text": "Rp 212,0 jt",
+          "title": "Rp 211.952.003",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "kpiFinalAsset",
+          "visible": false,
+          "text": "Rp 408,9 jt",
+          "title": "Rp 408.916.428",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "kpiNetProfit",
+          "visible": false,
+          "text": "Rp 195,8 jt",
+          "title": "Rp 195.849.780",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "kpiPassiveIncome",
+          "visible": false,
+          "text": "Rp 35,7 jt",
+          "title": "Rp 35.685.297",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "kpiBtcValue",
+          "visible": false,
+          "text": "Rp 1,07 jt",
+          "title": "Rp 1.068.000",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiBtc",
+          "visible": true,
+          "text": "Rp 1.068.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 479,
+          "cardRight": 495,
+          "scrollW": 183,
+          "clientW": 183,
+          "overflows": false
+        },
+        {
+          "id": "actKpiStock",
+          "visible": true,
+          "text": "Rp 8.994.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 705,
+          "cardRight": 721,
+          "scrollW": 183,
+          "clientW": 183,
+          "overflows": false
+        },
+        {
+          "id": "actKpiLots",
+          "visible": true,
+          "text": "26 lot",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 932,
+          "cardRight": 948,
+          "scrollW": 183,
+          "clientW": 183,
+          "overflows": false
+        },
+        {
+          "id": "actKpiRdpu",
+          "visible": true,
+          "text": "Rp 9.390.003",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 1158,
+          "cardRight": 1174,
+          "scrollW": 183,
+          "clientW": 183,
+          "overflows": false
+        },
+        {
+          "id": "actKpiPortfolio",
+          "visible": true,
+          "text": "Rp 19.452.003",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 1385,
+          "cardRight": 1401,
+          "scrollW": 183,
+          "clientW": 183,
+          "overflows": false
+        }
+      ]
+    },
+    "d1000": {
+      "p1": [
+        {
+          "id": "kpiTotalContribution",
+          "visible": true,
+          "text": "Rp 212,0 jt",
+          "title": "Rp 211.952.003",
+          "fontSize": "18.88px",
+          "elRight": 312,
+          "cardRight": 328,
+          "scrollW": 272,
+          "clientW": 272,
+          "overflows": false
+        },
+        {
+          "id": "kpiFinalAsset",
+          "visible": true,
+          "text": "Rp 408,9 jt",
+          "title": "Rp 408.916.428",
+          "fontSize": "18.88px",
+          "elRight": 629,
+          "cardRight": 645,
+          "scrollW": 272,
+          "clientW": 272,
+          "overflows": false
+        },
+        {
+          "id": "kpiNetProfit",
+          "visible": true,
+          "text": "Rp 195,8 jt",
+          "title": "Rp 195.849.780",
+          "fontSize": "18.88px",
+          "elRight": 945,
+          "cardRight": 961,
+          "scrollW": 272,
+          "clientW": 272,
+          "overflows": false
+        },
+        {
+          "id": "kpiPassiveIncome",
+          "visible": true,
+          "text": "Rp 35,7 jt",
+          "title": "Rp 35.685.297",
+          "fontSize": "18.88px",
+          "elRight": 312,
+          "cardRight": 328,
+          "scrollW": 272,
+          "clientW": 272,
+          "overflows": false
+        },
+        {
+          "id": "kpiBtcValue",
+          "visible": true,
+          "text": "Rp 1,07 jt",
+          "title": "Rp 1.068.000",
+          "fontSize": "18.88px",
+          "elRight": 629,
+          "cardRight": 645,
+          "scrollW": 272,
+          "clientW": 272,
+          "overflows": false
+        },
+        {
+          "id": "actKpiBtc",
+          "visible": false,
+          "text": "Rp 1.068.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiStock",
+          "visible": false,
+          "text": "Rp 8.994.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiLots",
+          "visible": false,
+          "text": "26 lot",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiRdpu",
+          "visible": false,
+          "text": "Rp 9.390.003",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiPortfolio",
+          "visible": false,
+          "text": "Rp 19.452.003",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        }
+      ],
+      "p2": [
+        {
+          "id": "kpiTotalContribution",
+          "visible": false,
+          "text": "Rp 212,0 jt",
+          "title": "Rp 211.952.003",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "kpiFinalAsset",
+          "visible": false,
+          "text": "Rp 408,9 jt",
+          "title": "Rp 408.916.428",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "kpiNetProfit",
+          "visible": false,
+          "text": "Rp 195,8 jt",
+          "title": "Rp 195.849.780",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "kpiPassiveIncome",
+          "visible": false,
+          "text": "Rp 35,7 jt",
+          "title": "Rp 35.685.297",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "kpiBtcValue",
+          "visible": false,
+          "text": "Rp 1,07 jt",
+          "title": "Rp 1.068.000",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiBtc",
+          "visible": true,
+          "text": "Rp 1.068.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 312,
+          "cardRight": 328,
+          "scrollW": 272,
+          "clientW": 272,
+          "overflows": false
+        },
+        {
+          "id": "actKpiStock",
+          "visible": true,
+          "text": "Rp 8.994.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 629,
+          "cardRight": 645,
+          "scrollW": 272,
+          "clientW": 272,
+          "overflows": false
+        },
+        {
+          "id": "actKpiLots",
+          "visible": true,
+          "text": "26 lot",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 945,
+          "cardRight": 961,
+          "scrollW": 272,
+          "clientW": 272,
+          "overflows": false
+        },
+        {
+          "id": "actKpiRdpu",
+          "visible": true,
+          "text": "Rp 9.390.003",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 312,
+          "cardRight": 328,
+          "scrollW": 272,
+          "clientW": 272,
+          "overflows": false
+        },
+        {
+          "id": "actKpiPortfolio",
+          "visible": true,
+          "text": "Rp 19.452.003",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 629,
+          "cardRight": 645,
+          "scrollW": 272,
+          "clientW": 272,
+          "overflows": false
+        }
+      ]
+    },
+    "m390": {
+      "p1": [
+        {
+          "id": "kpiTotalContribution",
+          "visible": true,
+          "text": "Rp 212,0 jt",
+          "title": "Rp 211.952.003",
+          "fontSize": "18.88px",
+          "elRight": 360,
+          "cardRight": 376,
+          "scrollW": 330,
+          "clientW": 330,
+          "overflows": false
+        },
+        {
+          "id": "kpiFinalAsset",
+          "visible": true,
+          "text": "Rp 408,9 jt",
+          "title": "Rp 408.916.428",
+          "fontSize": "18.88px",
+          "elRight": 360,
+          "cardRight": 376,
+          "scrollW": 330,
+          "clientW": 330,
+          "overflows": false
+        },
+        {
+          "id": "kpiNetProfit",
+          "visible": true,
+          "text": "Rp 195,8 jt",
+          "title": "Rp 195.849.780",
+          "fontSize": "18.88px",
+          "elRight": 360,
+          "cardRight": 376,
+          "scrollW": 330,
+          "clientW": 330,
+          "overflows": false
+        },
+        {
+          "id": "kpiPassiveIncome",
+          "visible": true,
+          "text": "Rp 35,7 jt",
+          "title": "Rp 35.685.297",
+          "fontSize": "18.88px",
+          "elRight": 360,
+          "cardRight": 376,
+          "scrollW": 330,
+          "clientW": 330,
+          "overflows": false
+        },
+        {
+          "id": "kpiBtcValue",
+          "visible": true,
+          "text": "Rp 1,07 jt",
+          "title": "Rp 1.068.000",
+          "fontSize": "18.88px",
+          "elRight": 360,
+          "cardRight": 376,
+          "scrollW": 330,
+          "clientW": 330,
+          "overflows": false
+        },
+        {
+          "id": "actKpiBtc",
+          "visible": false,
+          "text": "Rp 1.068.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiStock",
+          "visible": false,
+          "text": "Rp 8.994.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiLots",
+          "visible": false,
+          "text": "26 lot",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiRdpu",
+          "visible": false,
+          "text": "Rp 9.390.003",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiPortfolio",
+          "visible": false,
+          "text": "Rp 19.452.003",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        }
+      ],
+      "p2": [
+        {
+          "id": "kpiTotalContribution",
+          "visible": false,
+          "text": "Rp 212,0 jt",
+          "title": "Rp 211.952.003",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "kpiFinalAsset",
+          "visible": false,
+          "text": "Rp 408,9 jt",
+          "title": "Rp 408.916.428",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "kpiNetProfit",
+          "visible": false,
+          "text": "Rp 195,8 jt",
+          "title": "Rp 195.849.780",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "kpiPassiveIncome",
+          "visible": false,
+          "text": "Rp 35,7 jt",
+          "title": "Rp 35.685.297",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "kpiBtcValue",
+          "visible": false,
+          "text": "Rp 1,07 jt",
+          "title": "Rp 1.068.000",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiBtc",
+          "visible": true,
+          "text": "Rp 1.068.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 360,
+          "cardRight": 376,
+          "scrollW": 330,
+          "clientW": 330,
+          "overflows": false
+        },
+        {
+          "id": "actKpiStock",
+          "visible": true,
+          "text": "Rp 8.994.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 360,
+          "cardRight": 376,
+          "scrollW": 330,
+          "clientW": 330,
+          "overflows": false
+        },
+        {
+          "id": "actKpiLots",
+          "visible": true,
+          "text": "26 lot",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 360,
+          "cardRight": 376,
+          "scrollW": 330,
+          "clientW": 330,
+          "overflows": false
+        },
+        {
+          "id": "actKpiRdpu",
+          "visible": true,
+          "text": "Rp 9.390.003",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 360,
+          "cardRight": 376,
+          "scrollW": 330,
+          "clientW": 330,
+          "overflows": false
+        },
+        {
+          "id": "actKpiPortfolio",
+          "visible": true,
+          "text": "Rp 19.452.003",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 360,
+          "cardRight": 376,
+          "scrollW": 330,
+          "clientW": 330,
+          "overflows": false
+        }
+      ]
+    }
+  },
+  "mockupKpiOverflow": {
+    "d1440": {
+      "p1": [
+        {
+          "id": "kpiTotalContribution",
+          "visible": true,
+          "text": "Rp 377.451.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 795,
+          "cardRight": 811,
+          "scrollW": 153,
+          "clientW": 103,
+          "overflows": true
+        },
+        {
+          "id": "kpiFinalAsset",
+          "visible": true,
+          "text": "Rp 795.545.464",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 943,
+          "cardRight": 959,
+          "scrollW": 153,
+          "clientW": 103,
+          "overflows": true
+        },
+        {
+          "id": "kpiNetProfit",
+          "visible": true,
+          "text": "Rp 416.283.739",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 1090,
+          "cardRight": 1106,
+          "scrollW": 153,
+          "clientW": 103,
+          "overflows": true
+        },
+        {
+          "id": "kpiPassiveIncome",
+          "visible": true,
+          "text": "Rp 26.482.575",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 1238,
+          "cardRight": 1254,
+          "scrollW": 142,
+          "clientW": 103,
+          "overflows": true
+        },
+        {
+          "id": "kpiBtcValue",
+          "visible": true,
+          "text": "Rp 185.423.598",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 1385,
+          "cardRight": 1401,
+          "scrollW": 153,
+          "clientW": 103,
+          "overflows": true
+        },
+        {
+          "id": "actKpiBtc",
+          "visible": false,
+          "text": "Rp 1.700.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiStock",
+          "visible": false,
+          "text": "Rp 6.711.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiLots",
+          "visible": false,
+          "text": "15 lot",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiRdpu",
+          "visible": false,
+          "text": "Rp 1.860.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiPortfolio",
+          "visible": false,
+          "text": "Rp 10.271.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        }
+      ],
+      "p2": [
+        {
+          "id": "kpiTotalContribution",
+          "visible": false,
+          "text": "Rp 377.451.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "kpiFinalAsset",
+          "visible": false,
+          "text": "Rp 795.545.464",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "kpiNetProfit",
+          "visible": false,
+          "text": "Rp 416.283.739",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "kpiPassiveIncome",
+          "visible": false,
+          "text": "Rp 26.482.575",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "kpiBtcValue",
+          "visible": false,
+          "text": "Rp 185.423.598",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiBtc",
+          "visible": true,
+          "text": "Rp 1.700.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 479,
+          "cardRight": 495,
+          "scrollW": 183,
+          "clientW": 183,
+          "overflows": false
+        },
+        {
+          "id": "actKpiStock",
+          "visible": true,
+          "text": "Rp 6.711.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 705,
+          "cardRight": 721,
+          "scrollW": 183,
+          "clientW": 183,
+          "overflows": false
+        },
+        {
+          "id": "actKpiLots",
+          "visible": true,
+          "text": "15 lot",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 932,
+          "cardRight": 948,
+          "scrollW": 183,
+          "clientW": 183,
+          "overflows": false
+        },
+        {
+          "id": "actKpiRdpu",
+          "visible": true,
+          "text": "Rp 1.860.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 1158,
+          "cardRight": 1174,
+          "scrollW": 183,
+          "clientW": 183,
+          "overflows": false
+        },
+        {
+          "id": "actKpiPortfolio",
+          "visible": true,
+          "text": "Rp 10.271.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 1385,
+          "cardRight": 1401,
+          "scrollW": 183,
+          "clientW": 183,
+          "overflows": false
+        }
+      ]
+    },
+    "d1000": {
+      "p1": [
+        {
+          "id": "kpiTotalContribution",
+          "visible": true,
+          "text": "Rp 377.451.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 112,
+          "cardRight": 128,
+          "scrollW": 153,
+          "clientW": 72,
+          "overflows": true
+        },
+        {
+          "id": "kpiFinalAsset",
+          "visible": true,
+          "text": "Rp 795.545.464",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 228,
+          "cardRight": 244,
+          "scrollW": 153,
+          "clientW": 72,
+          "overflows": true
+        },
+        {
+          "id": "kpiNetProfit",
+          "visible": true,
+          "text": "Rp 416.283.739",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 343,
+          "cardRight": 359,
+          "scrollW": 153,
+          "clientW": 72,
+          "overflows": true
+        },
+        {
+          "id": "kpiPassiveIncome",
+          "visible": true,
+          "text": "Rp 26.482.575",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 112,
+          "cardRight": 128,
+          "scrollW": 142,
+          "clientW": 72,
+          "overflows": true
+        },
+        {
+          "id": "kpiBtcValue",
+          "visible": true,
+          "text": "Rp 185.423.598",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 228,
+          "cardRight": 244,
+          "scrollW": 153,
+          "clientW": 72,
+          "overflows": true
+        },
+        {
+          "id": "actKpiBtc",
+          "visible": false,
+          "text": "Rp 1.700.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiStock",
+          "visible": false,
+          "text": "Rp 6.711.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiLots",
+          "visible": false,
+          "text": "15 lot",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiRdpu",
+          "visible": false,
+          "text": "Rp 1.860.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiPortfolio",
+          "visible": false,
+          "text": "Rp 10.271.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        }
+      ],
+      "p2": [
+        {
+          "id": "kpiTotalContribution",
+          "visible": false,
+          "text": "Rp 377.451.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "kpiFinalAsset",
+          "visible": false,
+          "text": "Rp 795.545.464",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "kpiNetProfit",
+          "visible": false,
+          "text": "Rp 416.283.739",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "kpiPassiveIncome",
+          "visible": false,
+          "text": "Rp 26.482.575",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "kpiBtcValue",
+          "visible": false,
+          "text": "Rp 185.423.598",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiBtc",
+          "visible": true,
+          "text": "Rp 1.700.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 40,
+          "cardRight": 56,
+          "scrollW": 131,
+          "clientW": 0,
+          "overflows": true
+        },
+        {
+          "id": "actKpiStock",
+          "visible": true,
+          "text": "Rp 6.711.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 52,
+          "cardRight": 68,
+          "scrollW": 131,
+          "clientW": 0,
+          "overflows": true
+        },
+        {
+          "id": "actKpiLots",
+          "visible": true,
+          "text": "15 lot",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 64,
+          "cardRight": 80,
+          "scrollW": 33,
+          "clientW": 0,
+          "overflows": true
+        },
+        {
+          "id": "actKpiRdpu",
+          "visible": true,
+          "text": "Rp 1.860.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 40,
+          "cardRight": 56,
+          "scrollW": 131,
+          "clientW": 0,
+          "overflows": true
+        },
+        {
+          "id": "actKpiPortfolio",
+          "visible": true,
+          "text": "Rp 10.271.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 52,
+          "cardRight": 68,
+          "scrollW": 142,
+          "clientW": 0,
+          "overflows": true
+        }
+      ]
+    },
+    "m390": {
+      "p1": [
+        {
+          "id": "kpiTotalContribution",
+          "visible": true,
+          "text": "Rp 377.451.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 333,
+          "cardRight": 349,
+          "scrollW": 303,
+          "clientW": 303,
+          "overflows": false
+        },
+        {
+          "id": "kpiFinalAsset",
+          "visible": true,
+          "text": "Rp 795.545.464",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 333,
+          "cardRight": 349,
+          "scrollW": 303,
+          "clientW": 303,
+          "overflows": false
+        },
+        {
+          "id": "kpiNetProfit",
+          "visible": true,
+          "text": "Rp 416.283.739",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 333,
+          "cardRight": 349,
+          "scrollW": 303,
+          "clientW": 303,
+          "overflows": false
+        },
+        {
+          "id": "kpiPassiveIncome",
+          "visible": true,
+          "text": "Rp 26.482.575",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 333,
+          "cardRight": 349,
+          "scrollW": 303,
+          "clientW": 303,
+          "overflows": false
+        },
+        {
+          "id": "kpiBtcValue",
+          "visible": true,
+          "text": "Rp 185.423.598",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 333,
+          "cardRight": 349,
+          "scrollW": 303,
+          "clientW": 303,
+          "overflows": false
+        },
+        {
+          "id": "actKpiBtc",
+          "visible": false,
+          "text": "Rp 1.700.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiStock",
+          "visible": false,
+          "text": "Rp 6.711.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiLots",
+          "visible": false,
+          "text": "15 lot",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiRdpu",
+          "visible": false,
+          "text": "Rp 1.860.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiPortfolio",
+          "visible": false,
+          "text": "Rp 10.271.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        }
+      ],
+      "p2": [
+        {
+          "id": "kpiTotalContribution",
+          "visible": false,
+          "text": "Rp 377.451.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "kpiFinalAsset",
+          "visible": false,
+          "text": "Rp 795.545.464",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "kpiNetProfit",
+          "visible": false,
+          "text": "Rp 416.283.739",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "kpiPassiveIncome",
+          "visible": false,
+          "text": "Rp 26.482.575",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "kpiBtcValue",
+          "visible": false,
+          "text": "Rp 185.423.598",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 0,
+          "cardRight": 0,
+          "scrollW": 0,
+          "clientW": 0,
+          "overflows": false
+        },
+        {
+          "id": "actKpiBtc",
+          "visible": true,
+          "text": "Rp 1.700.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 172,
+          "cardRight": 188,
+          "scrollW": 142,
+          "clientW": 142,
+          "overflows": false
+        },
+        {
+          "id": "actKpiStock",
+          "visible": true,
+          "text": "Rp 6.711.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 172,
+          "cardRight": 188,
+          "scrollW": 142,
+          "clientW": 142,
+          "overflows": false
+        },
+        {
+          "id": "actKpiLots",
+          "visible": true,
+          "text": "15 lot",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 172,
+          "cardRight": 188,
+          "scrollW": 142,
+          "clientW": 142,
+          "overflows": false
+        },
+        {
+          "id": "actKpiRdpu",
+          "visible": true,
+          "text": "Rp 1.860.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 172,
+          "cardRight": 188,
+          "scrollW": 142,
+          "clientW": 142,
+          "overflows": false
+        },
+        {
+          "id": "actKpiPortfolio",
+          "visible": true,
+          "text": "Rp 10.271.000",
+          "title": "",
+          "fontSize": "18.88px",
+          "elRight": 172,
+          "cardRight": 188,
+          "scrollW": 142,
+          "clientW": 142,
+          "overflows": false
+        }
+      ]
+    }
+  },
+  "styleDiffCounts": {
+    "d1440": {
+      "p1": 6,
+      "p2": 6,
+      "tools": 6
+    },
+    "m390": {
+      "p1": 6,
+      "p2": 6,
+      "tools": 6
+    }
+  },
+  "styleDiffs": {
+    "d1440": {
+      "p1": [
+        {
+          "id": "simReinvestCustomDividends",
+          "prop": "background",
+          "mockup": "rgb(5, 150, 105) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(203, 213, 225) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simBmriLots",
+          "prop": "background",
+          "mockup": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(241, 245, 249) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simBbriLots",
+          "prop": "background",
+          "mockup": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(241, 245, 249) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simEnablePriceChange",
+          "prop": "background",
+          "mockup": "rgb(5, 150, 105) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(203, 213, 225) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simBmriPriceChange",
+          "prop": "background",
+          "mockup": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(241, 245, 249) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simBbriPriceChange",
+          "prop": "background",
+          "mockup": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(241, 245, 249) none repeat scroll 0% 0% / auto padding-box border-box"
+        }
+      ],
+      "p2": [
+        {
+          "id": "simReinvestCustomDividends",
+          "prop": "background",
+          "mockup": "rgb(5, 150, 105) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(203, 213, 225) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simBmriLots",
+          "prop": "background",
+          "mockup": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(241, 245, 249) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simBbriLots",
+          "prop": "background",
+          "mockup": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(241, 245, 249) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simEnablePriceChange",
+          "prop": "background",
+          "mockup": "rgb(5, 150, 105) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(203, 213, 225) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simBmriPriceChange",
+          "prop": "background",
+          "mockup": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(241, 245, 249) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simBbriPriceChange",
+          "prop": "background",
+          "mockup": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(241, 245, 249) none repeat scroll 0% 0% / auto padding-box border-box"
+        }
+      ],
+      "tools": [
+        {
+          "id": "simReinvestCustomDividends",
+          "prop": "background",
+          "mockup": "rgb(5, 150, 105) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(203, 213, 225) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simBmriLots",
+          "prop": "background",
+          "mockup": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(241, 245, 249) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simBbriLots",
+          "prop": "background",
+          "mockup": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(241, 245, 249) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simEnablePriceChange",
+          "prop": "background",
+          "mockup": "rgb(5, 150, 105) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(203, 213, 225) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simBmriPriceChange",
+          "prop": "background",
+          "mockup": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(241, 245, 249) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simBbriPriceChange",
+          "prop": "background",
+          "mockup": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(241, 245, 249) none repeat scroll 0% 0% / auto padding-box border-box"
+        }
+      ]
+    },
+    "m390": {
+      "p1": [
+        {
+          "id": "simReinvestCustomDividends",
+          "prop": "background",
+          "mockup": "rgb(5, 150, 105) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(203, 213, 225) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simBmriLots",
+          "prop": "background",
+          "mockup": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(241, 245, 249) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simBbriLots",
+          "prop": "background",
+          "mockup": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(241, 245, 249) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simEnablePriceChange",
+          "prop": "background",
+          "mockup": "rgb(5, 150, 105) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(203, 213, 225) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simBmriPriceChange",
+          "prop": "background",
+          "mockup": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(241, 245, 249) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simBbriPriceChange",
+          "prop": "background",
+          "mockup": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(241, 245, 249) none repeat scroll 0% 0% / auto padding-box border-box"
+        }
+      ],
+      "p2": [
+        {
+          "id": "simReinvestCustomDividends",
+          "prop": "background",
+          "mockup": "rgb(5, 150, 105) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(203, 213, 225) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simBmriLots",
+          "prop": "background",
+          "mockup": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(241, 245, 249) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simBbriLots",
+          "prop": "background",
+          "mockup": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(241, 245, 249) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simEnablePriceChange",
+          "prop": "background",
+          "mockup": "rgb(5, 150, 105) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(203, 213, 225) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simBmriPriceChange",
+          "prop": "background",
+          "mockup": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(241, 245, 249) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simBbriPriceChange",
+          "prop": "background",
+          "mockup": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(241, 245, 249) none repeat scroll 0% 0% / auto padding-box border-box"
+        }
+      ],
+      "tools": [
+        {
+          "id": "simReinvestCustomDividends",
+          "prop": "background",
+          "mockup": "rgb(5, 150, 105) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(203, 213, 225) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simBmriLots",
+          "prop": "background",
+          "mockup": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(241, 245, 249) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simBbriLots",
+          "prop": "background",
+          "mockup": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(241, 245, 249) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simEnablePriceChange",
+          "prop": "background",
+          "mockup": "rgb(5, 150, 105) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(203, 213, 225) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simBmriPriceChange",
+          "prop": "background",
+          "mockup": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(241, 245, 249) none repeat scroll 0% 0% / auto padding-box border-box"
+        },
+        {
+          "id": "simBbriPriceChange",
+          "prop": "background",
+          "mockup": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "index": "rgb(241, 245, 249) none repeat scroll 0% 0% / auto padding-box border-box"
+        }
+      ]
+    }
+  },
+  "dynamicMarkupAudit": {
+    "syncStatusClass": "badge badge-emerald cloud",
+    "syncDotCount": 1,
+    "histRowClass": "",
+    "histActualCellClass": "period-cell",
+    "histActualCellText": "5 bulan aktual BMRI 14 lot · BBRI 12 lot · RDPU Rp 9.390.003 Total Rp 18.384.003",
+    "divRowClass": "",
+    "stockRowBtns": [
+      "btn btn-ghost btn-sm",
+      "btn btn-destructive-ghost btn-sm"
+    ],
+    "tickerChipClasses": [
+      "ticker-chip",
+      "ticker-chip"
+    ],
+    "emptyBoxInDiv": false,
+    "badgeTitles": {
+      "kpiMultiple": "Rasio Aset Akhir (bruto sebelum fee jual) terhadap Total Modal",
+      "chartMultipleBadge": "Rasio Aset Akhir (bruto sebelum fee jual) terhadap Total Modal",
+      "stratRoiBadge": "Persentase Keuntungan Bersih (setelah fee jual 0,35%) terhadap Total Modal"
+    }
+  },
+  "toolsCheck": {
+    "kalcText": "Total Portofolio Rp 100.000.000 Saham 40,0% ETF 60,0% Rumus: (% = Nilai Aset / Total Portofolio × 100%)",
+    "avgText": "Hasil Weighted Average AVERAGE DOWN Average Baru Rp 4.244 Perubahan Avg -2,43% Total Lot Baru 35 lot Modal Tambahan Rp 3.980.000 Average berhasil turun 2,43% dari avg lama — posisi makin sehat, harga beli baru (Rp 3.980) berada di bawah average lama (Rp 4.350).",
+    "apText": "Saham RDPU Rincian Proporsi Pas 100% dari Total Aset Bagian Nominal Porsi Saham Rp 60.000.000 60,00% RDPU Rp 40.000.000 40,00% Total Bagian Rp 100.000.000 100,00%",
+    "hasPie": true,
+    "toastCount": 2
+  }
+}
