@@ -1033,6 +1033,34 @@
       `;
     }).join("");
 
+    const [, base] = cards;
+    const heroFinalEl = document.querySelector("#kpiFinalAsset");
+    if (heroFinalEl) {
+      heroFinalEl.textContent = bridge.fmtCompact(base.ov.adjustedFinalNominal);
+      heroFinalEl.title = base.ov.applied
+        ? `${bridge.formatMoney(base.ov.adjustedFinalNominal)} (Skenario Utama setelah est. pajak & biaya ${bridge.formatMoney(base.ov.totalFriction)})`
+        : `${bridge.formatMoney(base.ov.adjustedFinalNominal)} (Skenario Utama setelah fee jual 0,35%)`;
+      heroFinalEl.classList.toggle("positive", base.ov.adjustedNetProfitNominal >= 0);
+      heroFinalEl.classList.toggle("negative", base.ov.adjustedNetProfitNominal < 0);
+    }
+    const heroSubEl = document.querySelector("#kpiFinalAssetSub");
+    if (heroSubEl) {
+      heroSubEl.textContent = base.ov.applied
+        ? "setelah pajak & biaya (utama)"
+        : "setelah fee jual 0,35% (utama)";
+      heroSubEl.title = base.ov.applied
+        ? `Skenario Utama sudah dipotong estimasi biaya & pajak sebesar ${bridge.formatMoney(base.ov.totalFriction)}`
+        : "Mode potongan biaya & pajak sedang nonaktif (hanya dipotong fee jual 0,35%)";
+    }
+    const heroMultEl = document.querySelector("#kpiMultiple");
+    if (heroMultEl) {
+      const mult = base.ov.adjustedFinalNominal / Math.max(base.res.totalContribution, 1);
+      heroMultEl.textContent = `${new Intl.NumberFormat("id-ID", { maximumFractionDigits: 2 }).format(mult)}x`;
+      heroMultEl.title = base.ov.applied
+        ? "Rasio Aset Akhir Skenario Utama (setelah est. pajak & biaya) terhadap Total Modal"
+        : "Rasio Aset Akhir Skenario Utama (setelah fee jual 0,35%) terhadap Total Modal";
+    }
+
     const summaryHost = document.querySelector("#realismPlainSummary");
     if (summaryHost) {
       const [pess, base, opt] = cards;
