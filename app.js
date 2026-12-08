@@ -296,6 +296,7 @@ const el = {
   investmentActualBmri: document.querySelector("#actualMonthBmri") || document.querySelector("#investmentActualBmri"),
   investmentActualBbri: document.querySelector("#actualMonthBbri") || document.querySelector("#investmentActualBbri"),
   investmentActualEtf: document.querySelector("#actualMonthEtf") || document.querySelector("#investmentActualRdpu"),
+  investmentActualBtc: document.querySelector("#actualMonthBtc") || document.querySelector("#investmentActualBtc"),
   investmentActualTotal: document.querySelector("#actualMonthTotal") || document.querySelector("#investmentActualTotal"),
   investmentActualUsed: document.querySelector("#investmentActualUsed"),
   investmentBtcEditId: null,
@@ -3346,11 +3347,14 @@ function renderCurrentActualSummary(inputs = readSimulationInputs()) {
 
   el.investmentActualMonthTitle.textContent = `Aktual ${investmentMonthLabel(month)} ${year}`;
   el.investmentActualMonthMeta.textContent = actualInvestment.hasActual
-    ? "BMRI, BBRI, dan ETF aktual bulan ini dibaca langsung oleh proyeksi jika periodenya cocok."
-    : "Belum ada catatan BMRI, BBRI, atau ETF untuk bulan ini.";
+    ? "BMRI, BBRI, ETF, dan BTC aktual bulan ini dibaca langsung oleh proyeksi jika periodenya cocok."
+    : "Belum ada catatan BMRI, BBRI, ETF, atau BTC untuk bulan ini.";
   el.investmentActualBmri.textContent = `${actualInvestment.bmriLots.toLocaleString("id-ID")} lot - ${formatMoney(actualInvestment.bmriAmount)}`;
   el.investmentActualBbri.textContent = `${actualInvestment.bbriLots.toLocaleString("id-ID")} lot - ${formatMoney(actualInvestment.bbriAmount)}`;
   el.investmentActualEtf.textContent = formatMoney(actualInvestment.rdpuAmount);
+  if (el.investmentActualBtc) {
+    el.investmentActualBtc.textContent = formatMoney(actualInvestment.btcAmount);
+  }
   el.investmentActualTotal.textContent = formatMoney(totalActual);
   if (el.investmentActualUsed) {
     el.investmentActualUsed.textContent = programStatus;

@@ -901,6 +901,10 @@
         gap: 12px;
       }
 
+      .kpi-grid.cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
       .kpi-card {
         background: var(--card);
         border: 1px solid var(--border);
@@ -1415,8 +1419,8 @@
       ========================================================= */
       .actual-month-banner {
         display: grid;
-        grid-template-columns: minmax(220px, 1.1fr) repeat(4, minmax(0, 1fr));
-        gap: 12px;
+        grid-template-columns: minmax(200px, 1.15fr) repeat(5, minmax(0, 1fr));
+        gap: 10px;
         padding: 14px 18px;
         border-radius: var(--radius-lg);
         border: 1px solid var(--blue-border);
@@ -1425,7 +1429,8 @@
       }
 
       .actual-month-stat {
-        padding: 8px 12px;
+        min-width: 0;
+        padding: 8px 10px;
         border-radius: var(--radius-sm);
         background: var(--card);
         border: 1px solid var(--border);
@@ -1439,7 +1444,7 @@
 
       .actual-month-stat strong {
         display: block;
-        font-size: 0.85rem;
+        font-size: 0.82rem;
         margin-top: 2px;
       }
 
@@ -1679,12 +1684,18 @@
         .kpi-grid {
           grid-template-columns: repeat(3, minmax(0, 1fr));
         }
+        .kpi-grid.cols-4 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
         .col-span-5,
         .col-span-7 {
           grid-column: span 6;
         }
         .actual-month-banner {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .actual-month-banner > :first-child {
+          grid-column: 1 / -1;
         }
       }
 
@@ -2158,7 +2169,9 @@
           grid-template-columns: 1fr;
           width: 100%;
         }
+        .actual-month-banner,
         .kpi-grid,
+        .kpi-grid.cols-4,
         .comp-grid,
         .mini-stat-grid.cols-4,
         .milestone-strip,
@@ -2930,24 +2943,20 @@
               <div class="actual-month-stat"><span>BMRI</span><strong class="num" id="actualMonthBmri">—</strong></div>
               <div class="actual-month-stat"><span>BBRI</span><strong class="num" id="actualMonthBbri">—</strong></div>
               <div class="actual-month-stat"><span>ETF</span><strong class="num" id="actualMonthEtf">—</strong></div>
+              <div class="actual-month-stat"><span>BTC</span><strong class="num" id="actualMonthBtc">-</strong></div>
               <div class="actual-month-stat"><span>Total Aktual</span><strong class="num positive" id="actualMonthTotal">—</strong></div>
             </div>
 
-            <div class="kpi-grid">
+            <div class="kpi-grid cols-4">
               <article class="kpi-card">
                 <span class="kpi-label">Akumulasi Setoran BTC</span>
                 <strong class="kpi-value num" id="actKpiBtc">—</strong>
                 <small class="kpi-sub">nominal pembelian BTC</small>
               </article>
               <article class="kpi-card">
-                <span class="kpi-label">Akumulasi Saham</span>
+                <span class="kpi-label">Akumulasi Saham <span class="badge badge-emerald num" id="actKpiLots" title="Total akumulasi lot semua saham">-</span></span>
                 <strong class="kpi-value positive num" id="actKpiStock">—</strong>
-                <small class="kpi-sub">total nominal beli saham</small>
-              </article>
-              <article class="kpi-card">
-                <span class="kpi-label">Akumulasi Lot</span>
-                <strong class="kpi-value num" id="actKpiLots">—</strong>
-                <small class="kpi-sub">jumlah lot semua saham</small>
+                <small class="kpi-sub">total nominal beli &amp; akumulasi lot saham</small>
               </article>
               <article class="kpi-card">
                 <span class="kpi-label">Akumulasi ETF</span>
